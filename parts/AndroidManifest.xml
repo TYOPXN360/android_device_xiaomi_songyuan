@@ -104,6 +104,7 @@
             android:name=".sound.SoundEffectSettingsActivity"
             android:configChanges="orientation|screenSize"
             android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
             android:label="@string/sound_effect_title">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
