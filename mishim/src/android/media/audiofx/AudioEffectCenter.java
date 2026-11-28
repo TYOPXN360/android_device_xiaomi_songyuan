@@ -134,14 +134,36 @@ public class AudioEffectCenter {
         if (fx == null) {
             return false;
         }
-        if (active) {
-            if (EFFECT_DOLBY.equals(effect)) {
-                apply(mMisound, false);
-            } else if (EFFECT_MISOUND.equals(effect)) {
-                apply(mDolby, false);
-            }
+        if (!active) {
+            return apply(fx, false);
         }
-        return apply(fx, active);
+
+        // The two effects are mutually exclusive. Switch over only when the new
+        // one can actually be enabled, otherwise a failed enable would leave
+        // both of them off and the UI would show nothing selected.
+        AudioEffect other = EFFECT_DOLBY.equals(effect) ? mMisound : mDolby;
+        boolean otherWasOn = isOn(other);
+        if (otherWasOn) {
+            apply(other, false);
+        }
+        boolean enabled = apply(fx, true);
+        if (!enabled && otherWasOn) {
+            Log.w(TAG, "cannot enable " + effect + ", restoring previous state");
+            apply(other, true);
+        }
+        return enabled;
+    }
+
+
+    private boolean isOn(AudioEffect fx) {
+        if (fx == null) {
+            return false;
+        }
+        try {
+            return fx.getEnabled();
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private boolean apply(AudioEffect fx, boolean on) {
