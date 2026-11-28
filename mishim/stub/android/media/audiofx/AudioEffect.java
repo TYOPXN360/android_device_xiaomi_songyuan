@@ -12,6 +12,8 @@ import java.util.UUID;
 public class AudioEffect {
     public static final UUID EFFECT_TYPE_NULL = new UUID(0L, 0L);
 
+    public static final int SUCCESS = 0;
+
     protected AudioEffect(UUID type, UUID uuid, int priority, int audioSession) {
     }
 

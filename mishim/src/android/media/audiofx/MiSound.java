@@ -1,17 +1,24 @@
 package android.media.audiofx;
 
+import android.util.Log;
+
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 /**
- * MIUI's android.media.audiofx.MiSound, implemented on top of AOSP AudioEffect.
+ * MIUI's android.media.audiofx.MiSound.
  *
- * miui-framework.jar ships this as a thin wrapper over a native handle
- * (super(EFFECT_TYPE_NULL, EFFECT_TYPE_MISOUND, priority, session)). The methods
- * below are exactly what MiSound.apk grabs by reflection out of com.miui.misound's
- * MiSoundWrapper, so their signatures have to match verbatim.
+ * MiSound.apk reaches this class purely by reflection: it calls
+ * Class.forName("android.media.audiofx.MiSound"), looks up the (int, int)
+ * constructor and then invokes the setters/getters below by name. It does NOT
+ * require this class to extend AudioEffect, so it holds the shared instance from
+ * EffectRegistry instead of creating its own native effect.
+ *
+ * That matters: two AudioEffect objects for the same UUID make the second one an
+ * ALREADY_EXISTS "probe" handle, and libaudioclient then refuses enable/disable
+ * on it (see EffectRegistry). Sharing one handle keeps enable working.
  *
  * Wire format, reverse engineered from EffectMiSoundContext::setParams in
  * libmisoundfx_aosp_aidl_ext.so:
@@ -20,12 +27,16 @@ import java.util.UUID;
  *   byte  0x10   parameter byte (band / enable / index)
  *   bytes 0x14.. NUL-terminated text, parsed with std::stof for float commands
  *
- * Written in Java on purpose: the APK ships an R8-stripped Kotlin runtime with no
- * kotlin.text classes, so Kotlin's String/StringBuilder helpers (and even
- * java.lang.StringBuilder, which Kotlin maps to kotlin.text.StringBuilder) are
- * unavailable at runtime. This class therefore touches java.* only.
+ * AOSP's AudioEffect.setParameter(int psize, byte[] param) puts psize at 0x0c
+ * and the payload at 0x10, so the practical call is setParameter(cmd, data)
+ * with data[0..3] = value and data[4..] = float text.
+ *
+ * Written in Java: the APK ships an R8-stripped Kotlin runtime without
+ * kotlin.text, so Kotlin string handling is unusable at runtime.
  */
-public class MiSound extends AudioEffect {
+public class MiSound {
+
+    private static final String TAG = "MiSoundShim";
 
     public static final UUID EFFECT_TYPE_MISOUND =
             UUID.fromString("5b8e36a5-144a-4c38-b1d7-0002a5d5c51b");
@@ -54,27 +65,23 @@ public class MiSound extends AudioEffect {
     private final float[] lastSoundIdGain = new float[6];
     private float[] lastEarScan = new float[0];
 
-    public MiSound(int priority, int audioSession)
-            throws IllegalStateException, IllegalArgumentException,
-            UnsupportedOperationException, RuntimeException {
-        super(EFFECT_TYPE_NULL, EFFECT_TYPE_MISOUND, priority, audioSession);
+    public MiSound(int priority, int audioSession) {
+        // The shared handle already carries priority/session 0; this constructor
+        // exists because MiSound.apk looks it up by signature.
+        EffectRegistry.obtain(EFFECT_TYPE_MISOUND);
+    }
+
+    private AudioEffect effect() {
+        return EffectRegistry.obtain(EFFECT_TYPE_MISOUND);
     }
 
     /* ---------- transport ---------- */
 
-    /**
-     * The AIDL header that reaches the HAL carries `psize` at offset 0x0c and the
-     * first payload byte at offset 0x10, so the real wire format is:
-     *
-     *   setParameter(cmd, data)  ->  HAL reads cmd from the psize slot
-     *   data[0..3]  value (little endian int)
-     *   data[4..]   NUL-terminated text parsed with std::stof
-     *
-     * Confirmed on device: setParameter(20, {0x30..}) logged
-     * "Set 3d Surround to : 48", setParameter(24, ...) logged
-     * "Set SoundID enable 48".
-     */
     private int sendRaw(int cmd, int value, byte[] text) {
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return -1;
+        }
         int textLen = (text == null) ? 0 : text.length;
         byte[] data = new byte[4 + textLen + 1];
         data[0] = (byte) (value & 0xff);
@@ -85,12 +92,11 @@ public class MiSound extends AudioEffect {
             System.arraycopy(text, 0, data, 4, textLen);
         }
         try {
-            int st = setParameter(cmd, data);
-            android.util.Log.d("MiSoundShim",
-                    "setParameter cmd=" + cmd + " value=" + value + " status=" + st + " len=" + data.length);
-            return st;
+            int status = fx.setParameter(cmd, data);
+            Log.d(TAG, "setParameter cmd=" + cmd + " value=" + value + " status=" + status);
+            return status;
         } catch (Throwable t) {
-            android.util.Log.e("MiSoundShim", "setParameter cmd=" + cmd + " failed", t);
+            Log.w(TAG, "setParameter cmd=" + cmd + " failed", t);
             return -1;
         }
     }
@@ -99,26 +105,75 @@ public class MiSound extends AudioEffect {
         return sendRaw(cmd, value, null);
     }
 
-    private int sendFloat(int cmd, int index, float f) {
-        return sendRaw(cmd, index, Float.toString(f).getBytes(StandardCharsets.UTF_8));
+    private int sendFloat(int cmd, int index, float value) {
+        return sendRaw(cmd, index, Float.toString(value).getBytes(StandardCharsets.UTF_8));
     }
 
     private int sendFloats(int cmd, float[] values) {
-        /* Same AIDL header rule: psize carries the command, payload starts at 0x10.
-         * The HAL computes the element count as (vectorSize - 0x10) / 4. */
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return -1;
+        }
         byte[] data = new byte[values.length * 4];
         ByteBuffer bb = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
         for (int i = 0; i < values.length; i++) {
             bb.putFloat(i * 4, values[i]);
         }
         try {
-            return setParameter(cmd, data);
+            return fx.setParameter(cmd, data);
         } catch (Throwable t) {
+            Log.w(TAG, "setParameter cmd=" + cmd + " failed", t);
             return -1;
         }
     }
 
-    /* ---------- surface used by MiSound.apk ---------- */
+    /* ---------- AudioEffect surface used by MiSound.apk ---------- */
+
+    public boolean hasControl() {
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return false;
+        }
+        try {
+            return fx.hasControl();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public boolean getEnabled() {
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return false;
+        }
+        try {
+            return fx.getEnabled();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public int setEnabled(boolean enabled) {
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return -1;
+        }
+        try {
+            int status = fx.setEnabled(enabled);
+            Log.d(TAG, "setEnabled(" + enabled + ") -> " + status);
+            return status;
+        } catch (Throwable t) {
+            Log.w(TAG, "setEnabled failed", t);
+            return -1;
+        }
+    }
+
+    public void release() {
+        // The handle is shared with AudioEffectCenter; releasing it here would
+        // pull the effect out from under the other user.
+    }
+
+    /* ---------- parameters ---------- */
 
     public void setMusic(int value) {
         lastMusic = value;
@@ -221,6 +276,4 @@ public class MiSound extends AudioEffect {
         System.arraycopy(lastEarScan, 0, out, 0, lastEarScan.length);
         return out;
     }
-
-    /* getEnabled / setEnabled / hasControl / release are inherited from AudioEffect */
 }

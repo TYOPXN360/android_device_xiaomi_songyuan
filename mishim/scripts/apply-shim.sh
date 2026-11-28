@@ -29,7 +29,24 @@ set -e
 
 TOP=${TOP:-$(pwd)}
 DEVICE_DIR="$TOP/device/xiaomi/songyuan/mishim"
-STOCK_APK="$TOP/vendor/xiaomi/songyuan/proprietary/product/app/MiSound/MiSound.apk"
+# The APK this script reads must be the PRISTINE stock build: re-merging an
+# already shimmed dex would duplicate classes. Order:
+#   1. $MISOUND_PRISTINE
+#   2. mishim/base/MiSound-stock.apk (extract from the stock image, gitignored)
+#   3. the vendor tree copy, only when it has not been shimmed yet
+OUT_APK="$TOP/vendor/xiaomi/songyuan/proprietary/product/app/MiSound/MiSound.apk"
+if [ -n "$MISOUND_PRISTINE" ]; then
+    STOCK_APK="$MISOUND_PRISTINE"
+elif [ -f "$DEVICE_DIR/base/MiSound-stock.apk" ]; then
+    STOCK_APK="$DEVICE_DIR/base/MiSound-stock.apk"
+else
+    STOCK_APK="$OUT_APK"
+fi
+if [ "$STOCK_APK" = "$OUT_APK" ] && unzip -p "$OUT_APK" classes.dex 2>/dev/null | strings | grep -q MiSoundShim; then
+    echo "error: $OUT_APK is already shimmed; provide the stock APK via" >&2
+    echo "       MISOUND_PRISTINE=/path/MiSound.apk or mishim/base/MiSound-stock.apk" >&2
+    exit 1
+fi
 
 OUT="$DEVICE_DIR/out"
 WORK="$OUT/work"
@@ -58,7 +75,6 @@ echo "==> compiling compile-time stub"
 
 echo "==> compiling shim classes (Kotlin)"
 "$KOTLINC" -cp "$WORK/stub:$ANDROID_JAR" -d "$WORK/classes" \
-    "$DEVICE_DIR"/src/android/media/audiofx/*.kt \
     "$DEVICE_DIR"/src/miui/os/*.kt \
     "$DEVICE_DIR"/src/miui/util/*.kt
 
@@ -99,6 +115,6 @@ echo "==> signing"
 "$APKSIGNER" sign --key "$PLATFORM_PK8" --cert "$PLATFORM_PEM" \
     --out "$OUT/MiSound.apk" "$OUT/MiSound-aligned.apk"
 
-cp "$OUT/MiSound.apk" "$STOCK_APK"
+cp "$OUT/MiSound.apk" "$OUT_APK"
 echo "==> installed shimmed MiSound.apk into the vendor tree"
-sha256sum "$STOCK_APK"
+sha256sum "$OUT_APK"
