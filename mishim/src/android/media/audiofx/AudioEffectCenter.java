@@ -72,6 +72,45 @@ public class AudioEffectCenter {
         return sInstance;
     }
 
+
+    /**
+     * The Dolby effect owned by MiSound.apk itself.
+     *
+     * The app ships its own wrapper (obfuscated as z.d "DolbyEffectController",
+     * field a -> e.a which extends AudioEffect with the DAP uuid). That object is
+     * created during app startup, so it is the first client and the only handle
+     * allowed to enable the effect; anything we open afterwards is an
+     * ALREADY_EXISTS probe whose setEnabled()/setParameter() return
+     * INVALID_OPERATION.
+     *
+     * Rather than fighting for ownership, reuse the app's own handle through
+     * reflection. Verified on device: the first client can enable the effect
+     * (setEnabled -> 0) and can drive EFFECT_PARAM_SET_BYPASS (0x12).
+     */
+    private AudioEffect appDolby() {
+        try {
+            Class<?> controller = Class.forName("z.d");
+            Object instance = controller.getMethod("a").invoke(null);
+            if (instance == null) {
+                return null;
+            }
+            java.lang.reflect.Field field = controller.getDeclaredField("a");
+            field.setAccessible(true);
+            Object fx = field.get(instance);
+            if (!(fx instanceof AudioEffect)) {
+                // not created yet - ask the controller to initialise it
+                controller.getMethod("b").invoke(instance);
+                fx = field.get(instance);
+            }
+            if (fx instanceof AudioEffect) {
+                return (AudioEffect) fx;
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "app Dolby handle unavailable", t);
+        }
+        return null;
+    }
+
     private AudioEffect obtain(UUID uuid, boolean dolby) {
         AudioEffect fx = EffectRegistry.obtain(uuid);
         if (dolby) {
@@ -84,7 +123,8 @@ public class AudioEffectCenter {
 
     private AudioEffect find(String effect) {
         if (EFFECT_DOLBY.equals(effect)) {
-            return obtain(UUID_DOLBY, true);
+            AudioEffect owned = appDolby();
+            return (owned != null) ? owned : obtain(UUID_DOLBY, true);
         }
         if (EFFECT_MISOUND.equals(effect)) {
             return obtain(UUID_MISOUND, false);
@@ -141,7 +181,8 @@ public class AudioEffectCenter {
         // The two effects are mutually exclusive. Switch over only when the new
         // one can actually be enabled, otherwise a failed enable would leave
         // both of them off and the UI would show nothing selected.
-        AudioEffect other = EFFECT_DOLBY.equals(effect) ? mMisound : mDolby;
+        // resolve through find() so the app-owned Dolby handle is used too
+        AudioEffect other = find(EFFECT_DOLBY.equals(effect) ? EFFECT_MISOUND : EFFECT_DOLBY);
         boolean otherWasOn = isOn(other);
         if (otherWasOn) {
             apply(other, false);

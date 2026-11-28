@@ -63,6 +63,32 @@ final class EffectRegistry {
         return fx;
     }
 
+
+    /**
+     * Effects MiSound needs; opened from ShimProvider, which runs before
+     * Application.onCreate. The audio server is not always ready that early
+     * (createEffect returns NO_INIT), hence the short retry loop: we must win
+     * the "first client" race against the app's own Dolby wrapper.
+     */
+    static synchronized void preload() {
+        UUID misound = UUID.fromString("5b8e36a5-144a-4c38-b1d7-0002a5d5c51b");
+        UUID dolby = UUID.fromString("9d4921da-8225-4f29-aefa-39537a04bcaa");
+        for (int attempt = 0; attempt < 40; attempt++) {
+            AudioEffect a = obtain(misound);
+            AudioEffect b = obtain(dolby);
+            if (a != null && b != null) {
+                Log.e(TAG, "preload ok after " + attempt + " retries");
+                return;
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException ignored) {
+                return;
+            }
+        }
+        Log.e(TAG, "preload gave up");
+    }
+
     static synchronized void releaseAll() {
         for (AudioEffect fx : CACHE.values()) {
             try {
