@@ -127,6 +127,9 @@ ro.vendor.seaaudio.model=/odm/etc/TcnRecordmodel_8850_w8a16pcq_qnn2_33_0_nhwc.mi
 ro.product.odm.marketname=REDMI K100 Pro Max
 ro.product.odm.cert=M098FE
 
+# SoC model, on /odm like stock (manufacturer is on /vendor).
+ro.soc.model=SM8850
+
 # Stock ships the attestation identity here as well; keymaster/Play Integrity
 # read these instead of the plain ro.product.* values.
 ro.product.brand_for_attestation=Redmi
