@@ -138,9 +138,11 @@ ro.product.manufacturer_for_attestation=Xiaomi
 ro.product.model_for_attestation=M098FE
 ro.product.name_for_attestation=songyuan
 
-# Keep Build.PRODUCT at the stock value: the lunch target is uwu_songyuan, so
-# the generated ro.product.odm.name would otherwise become uwu_songyuan. This
-# entry comes first in /odm/etc/build.prop, so init keeps it.
-ro.product.odm.name=songyuan
+# NOTE: ro.product.odm.name is generated from PRODUCT_NAME (uwu_songyuan) and
+# cannot be redefined here - post_process_props rejects a duplicate sysprop with
+# a different value unless BUILD_BROKEN_DUP_SYSPROP is set. The stock value
+# (songyuan) is therefore provided through ro.product.name_for_attestation
+# above, which is what keymaster/Play Integrity read. Build.PRODUCT keeps the
+# lunch target name.
 bluetooth.device.default_name=Redmi K100 Pro Max
 vendor.usb.product_string=Redmi K100 Pro Max
