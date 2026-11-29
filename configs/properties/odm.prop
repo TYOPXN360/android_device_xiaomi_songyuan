@@ -26,7 +26,12 @@ persist.vendor.sys.fp.fod.size.width_height=150,150
 persist.vendor.sys.fp.fod.us.target=517,1939,683,2121
 
 # SKU
-import /odm/etc/odm_${ro.boot.hwc}.prop
+# The stock build.prop imported /odm/etc/odm_${ro.boot.hwc}.prop here, but init
+# never expanded the placeholder on this tree (OTA packaging also reported it as
+# an unresolved placeholder), so odm_CN.prop / odm_GL.prop were dead: e.g.
+# vendor.usb.product_string stayed empty even though both files set it.
+# Their CN values now live directly here; a GL (POCO F9 Ultra) variant has to be
+# a separate lunch target rather than a runtime import.
 
 # Audio: 30 media steps (common sets 15, stock uses 150) so the quietest
 # speaker step is actually quiet; see configs/audio/default_volume_tables.xml.
@@ -114,6 +119,9 @@ ro.vendor.dolby.dap_bypassed_on_tiny_volume=false
 ro.vendor.mi_sf.gallery_p3_dolby_opt=true
 ro.vendor.seaaudio.model=/odm/etc/TcnRecordmodel_8850_w8a16pcq_qnn2_33_0_nhwc.minn
 
-# Device identifiers, aligned with stock /odm/etc/build.prop
+# Device identifiers, aligned with stock /odm/etc/build.prop (CN SKU, formerly
+# supplied by the dead odm_CN.prop import)
 ro.product.marketname=REDMI K100 Pro Max
 ro.product.cert=M098FE
+bluetooth.device.default_name=Redmi K100 Pro Max
+vendor.usb.product_string=Redmi K100 Pro Max

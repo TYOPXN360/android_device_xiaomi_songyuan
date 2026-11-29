@@ -79,9 +79,10 @@ PRODUCT_COPY_FILES += \
 
 
 # Properties
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/properties/odm_CN.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_CN.prop \
-    $(LOCAL_PATH)/configs/properties/odm_GL.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_GL.prop
+# odm_CN.prop / odm_GL.prop are no longer installed: the build.prop import that
+# selected them never expanded ${ro.boot.hwc}, so they had no effect. Their values
+# are folded into configs/properties/odm.prop (CN SKU); a GL variant needs its own
+# lunch target.
 
 # Updater: OTA feed (zips on SourceForge), see github.com/AlexZorzi/songyuan-ota
 ifeq ($(wildcard vendor/extras/evolution.mk),)
