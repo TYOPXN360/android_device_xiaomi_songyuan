@@ -113,3 +113,7 @@ ro.vendor.display.dolbyvision.support=true
 ro.vendor.dolby.dap_bypassed_on_tiny_volume=false
 ro.vendor.mi_sf.gallery_p3_dolby_opt=true
 ro.vendor.seaaudio.model=/odm/etc/TcnRecordmodel_8850_w8a16pcq_qnn2_33_0_nhwc.minn
+
+# Device identifiers, aligned with stock /odm/etc/build.prop
+ro.product.marketname=REDMI K100 Pro Max
+ro.product.cert=M098FE

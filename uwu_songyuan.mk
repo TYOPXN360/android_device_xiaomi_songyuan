@@ -27,7 +27,7 @@ endif
 PRODUCT_DEVICE := songyuan
 PRODUCT_NAME := uwu_songyuan
 PRODUCT_BRAND := Redmi
-PRODUCT_MODEL := Redmi K100 Pro Max
+PRODUCT_MODEL := M098FE
 PRODUCT_MANUFACTURER := Xiaomi
 
 # Songyuan uses the ST54L NFC controller. Remove NXP NFC packages and copy
