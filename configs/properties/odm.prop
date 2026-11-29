@@ -120,8 +120,27 @@ ro.vendor.mi_sf.gallery_p3_dolby_opt=true
 ro.vendor.seaaudio.model=/odm/etc/TcnRecordmodel_8850_w8a16pcq_qnn2_33_0_nhwc.minn
 
 # Device identifiers, aligned with stock /odm/etc/build.prop (CN SKU, formerly
-# supplied by the dead odm_CN.prop import)
-ro.product.marketname=REDMI K100 Pro Max
-ro.product.cert=M098FE
+# supplied by the dead odm_CN.prop import).
+# Stock uses the partition-namespaced spellings here; the bare ro.product.*
+# variants are not shipped by stock and are ignored by init when they come from
+# a partition build.prop, so write the namespaced keys instead.
+ro.product.odm.marketname=REDMI K100 Pro Max
+ro.product.odm.cert=M098FE
+
+# SoC model, on /odm like stock (manufacturer is on /vendor).
+ro.soc.model=SM8850
+
+# Stock ships the attestation identity here as well; keymaster/Play Integrity
+# read these instead of the plain ro.product.* values.
+ro.product.brand_for_attestation=Redmi
+ro.product.device_for_attestation=songyuan
+ro.product.manufacturer_for_attestation=Xiaomi
+ro.product.model_for_attestation=M098FE
+ro.product.name_for_attestation=songyuan
+
+# Keep Build.PRODUCT at the stock value: the lunch target is uwu_songyuan, so
+# the generated ro.product.odm.name would otherwise become uwu_songyuan. This
+# entry comes first in /odm/etc/build.prop, so init keeps it.
+ro.product.odm.name=songyuan
 bluetooth.device.default_name=Redmi K100 Pro Max
 vendor.usb.product_string=Redmi K100 Pro Max

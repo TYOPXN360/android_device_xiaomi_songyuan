@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!--
+      Stock (MIUI) reports the marketing name in the UI while keeping the model
+      number at M098FE: /odm/etc/build.prop ships ro.product.odm.model=M098FE
+      together with ro.product.odm.marketname=REDMI K100 Pro Max.
+
+      AOSP derives these defaults from Build.MODEL instead
+      (SettingsProvider DatabaseHelper.getDefaultDeviceName), which made the
+      whole system show "M098FE" once PRODUCT_MODEL was aligned with stock.
+      Overriding the two defaults keeps the model number stock-accurate and the
+      user-visible name right at the same time, without touching AOSP.
+    -->
+    <string name="def_device_name_simple">Redmi K100 Pro Max</string>
+    <string name="def_device_name">Redmi K100 Pro Max</string>
+</resources>

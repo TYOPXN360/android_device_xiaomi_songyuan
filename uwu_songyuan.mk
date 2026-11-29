@@ -30,6 +30,16 @@ PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := M098FE
 PRODUCT_MANUFACTURER := Xiaomi
 
+# /system carries the reference-board identity in stock's build.prop while the
+# real device identity lives on /odm. AOSP supports exactly this per-partition
+# split via PRODUCT_SYSTEM_* (build/make/core/product.mk documents it as "used
+# in place of the corresponding PRODUCT_* flags for the sysprops on /system").
+PRODUCT_SYSTEM_BRAND := Xiaomi
+PRODUCT_SYSTEM_DEVICE := missi
+PRODUCT_SYSTEM_MANUFACTURER := Xiaomi
+PRODUCT_SYSTEM_MODEL := missi
+PRODUCT_SYSTEM_NAME := missi
+
 # Songyuan uses the ST54L NFC controller. Remove NXP NFC packages and copy
 # rules after all inherited products have been evaluated.
 PRODUCT_PACKAGES := $(filter-out android.hardware.nfc2-service.nxp android.hardware.nqnfc-service.nxp nqnfcinfo nfc2-service-nxp.xml,$(PRODUCT_PACKAGES))
