@@ -146,6 +146,7 @@ PRODUCT_PACKAGES += \
     NfcOverlaySongyuan \
     SongyuanEuiccOverlay \
     SettingsOverlaySongyuan \
+    SettingsProviderOverlaySongyuan \
     SystemUIResSongyuan
 
 
