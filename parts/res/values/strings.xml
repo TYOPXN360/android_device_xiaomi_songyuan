@@ -11,14 +11,8 @@
     <string name="touch_title">Touch Sampling Rate</string>
     <string name="touch_high_sampling_rate_title">High Touch Sampling Rate</string>
     <string name="touch_high_sampling_rate_footer">Increase touchscreen polling rate</string>
-    <!-- Display enhancement settings -->
-    <!-- Wording follows the stock ROM: screen_enhance_engine_title is the page
-         title, screen_enhance_engine_dualDPU_title the switch,
-         screen_enhance_engine_dualDPU_summary its one-line description. -->
-    <string name="display_enhance_title">AI image engine</string>
-    <string name="display_enhance_switch_title">Dual-core visuals</string>
-    <string name="display_enhance_switch_summary">Enhance video quality via a dedicated chip</string>
-    <string name="display_enhance_footer">Turning this off leaves the panel driven by the display processor alone. No reboot required.</string>
+    <!-- Display enhancement settings live in strings_display.xml, where the
+         wording is copied verbatim from the stock ROM. -->
     <!-- Rear light (AW21024) settings. Titles and summaries follow the stock
          strings for this device: lights_title, battery_light_title,
          battery_light_summary and notification_pulse_title. The notification
@@ -35,7 +29,28 @@
     <string name="rear_light_notify_summary">Turn on notification light when a notification arrives</string>
     <string name="rear_light_footer">Camera and microphone indicators are always shown while those are in use.</string>
     <string name="rear_light_entry_summary">Control the LED on the back</string>
+
+    <!-- Music-reactive rear light, merged into the rear light page. -->
+    <string name="music_light_title">Music light</string>
+    <string name="music_light_enabled_title">Pulse with music</string>
+    <string name="music_light_enabled_summary">The rear light follows the music while media plays</string>
+    <string name="music_light_apps_mode_title">Light up for</string>
+    <string name="music_light_apps_mode_all">All media</string>
+    <string name="music_light_apps_mode_selected">Selected apps</string>
+    <string name="music_light_apps_title">Apps</string>
     <!-- List summaries shown in the Settings entry -->
     <string name="touch_entry_summary">Raise the touchscreen polling rate</string>
     <string name="display_enhance_entry_summary">Enhance video quality via a dedicated chip</string>
+
+    <!-- Sound effects (MiSound) entry -->
+    <string name="sound_effect_title">Sound effects</string>
+    <string name="sound_effect_entry_summary">Classic/balance, 3D, equalizer</string>
+    <string name="sound_effect_equalizer_title">Equalizer</string>
+    <string name="sound_effect_equalizer_summary">Ten band equalizer with presets</string>
+    <string name="sound_effect_dirac_title">Dirac audio</string>
+    <string name="sound_effect_dirac_summary">Dirac sound enhancement</string>
+    <string name="sound_effect_headset_title">Headset settings</string>
+    <string name="sound_effect_headset_summary">Headset type and compensation</string>
+    <string name="sound_effect_settings_title">Sound effects</string>
+    <string name="sound_effect_settings_summary">Equalizer, Dirac and headset effects</string>
 </resources>

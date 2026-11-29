@@ -1,3 +1,7 @@
+# NOTE: not installed anymore. The build.prop import that selected this file
+# never expanded ${ro.boot.hwc}, so it had no effect on-device. The CN values
+# now live in odm.prop; this file is kept only as the GL/CN reference for a
+# future per-SKU lunch target.
 bluetooth.device.default_name=POCO F9 Ultra
 ro.product.marketname=POCO F9 Ultra
 ro.product.odm.brand=POCO
