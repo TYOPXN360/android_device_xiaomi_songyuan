@@ -71,11 +71,18 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-euiccgoogle.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-euiccgoogle.xml
 
+# XiaomiParts and SongyuanMusicLight are privileged apps on system_ext.  Their
+# signature|privileged permissions must be allowlisted, otherwise system_server
+# aborts in AppIdPermissionPolicy.onSystemReady() on user builds.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-xiaomi-ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-xiaomi-ext.xml
+
 
 # Properties
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/properties/odm_CN.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_CN.prop \
-    $(LOCAL_PATH)/configs/properties/odm_GL.prop:$(TARGET_COPY_OUT_ODM)/etc/odm_GL.prop
+# odm_CN.prop / odm_GL.prop are no longer installed: the build.prop import that
+# selected them never expanded ${ro.boot.hwc}, so they had no effect. Their values
+# are folded into configs/properties/odm.prop (CN SKU); a GL variant needs its own
+# lunch target.
 
 # Updater: OTA feed (zips on SourceForge), see github.com/AlexZorzi/songyuan-ota
 ifeq ($(wildcard vendor/extras/evolution.mk),)
@@ -93,6 +100,7 @@ PRODUCT_SOONG_NAMESPACES += \
 # Init
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/init.songyuan.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.songyuan.rc \
+    $(LOCAL_PATH)/configs/init/init.songyuan.display.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.songyuan.display.rc \
     $(LOCAL_PATH)/configs/init/tee-supplicant.rc:$(TARGET_COPY_OUT_ODM)/etc/init/tee-supplicant.rc
 
 # MiTEE: oemvm only (trustedvm's kernel lives on a partition we don't mount)
@@ -108,6 +116,21 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.face-V4-ndk.vendor \
     SongyuanFaceEnroll
+
+# Rear LED music light (service and boot receiver; settings are in XiaomiParts)
+PRODUCT_PACKAGES += \
+    SongyuanMusicLight
+
+# MiSound / Ozo audio effect blobs are declared in
+# vendor/xiaomi/songyuan/proprietary-files.txt, so Android.bp and
+# songyuan-vendor.mk are generated from it. Do not add them here by hand.
+# ozonotify-1.0.xml is deliberately absent from the list: the HAL is
+# Xiaomi-private and not in the AOSP framework compatibility matrix, which
+# would fail check_target_files_vintf and block OTA packaging.
+
+# Mi Remote (JNI libs unpacked from the presigned APK by extract-files.py)
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*.so,vendor/xiaomi/songyuan/proprietary/product/app/XMRemoteController/lib/arm64,$(TARGET_COPY_OUT_PRODUCT)/app/XMRemoteController/lib/arm64)
 
 # Lights (rear AW21024 LED). The driver and the LED only exist on songyuan, so
 # both the HAL and the settings page live in this device tree.

@@ -1,6 +1,6 @@
-## TODO: carried over from myron (Redmi K90 Pro Max). Verify against a
-## songyuan firmware dump — the partition set may differ.
+## Firmware from songyuan OS4.0.8.0.XGNCNXM.
 
+# Firmware
 abl.img;AB
 aop_config.img;AB
 aop.img;AB
