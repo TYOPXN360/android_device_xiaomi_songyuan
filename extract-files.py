@@ -292,6 +292,13 @@ blob_fixups: blob_fixups_user_type = {
         .call(blob_fixup_ofe_roi_cover_check),
     'product/app/XMRemoteController/XMRemoteController.apk': blob_fixup()
         .call(blob_fixup_unpack_jni_libs),
+    # The stock MiSound.apk needs MIUI classes the AOSP classpath does not
+    # provide (miui.os.Build, miui.util.*, and the reflective targets
+    # AudioEffectCenter / MiSound). mishim/patch.py compiles them and merges
+    # them into the app's own dex, so this list stays the single source of
+    # truth for how the shipped APK is produced.
+    'product/app/MiSound/MiSound.apk': blob_fixup()
+        .patch_file('mishim/patch.py'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

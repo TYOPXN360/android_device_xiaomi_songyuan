@@ -2,7 +2,7 @@
 
 Stock "音质音效" app from HyperOS. It is not part of this ROM and its Java side
 expects five classes that only MIUI's framework provides. This directory holds
-the replacement classes and a script that bakes them into the APK.
+the replacement classes and the extraction fixup that bakes them into the APK.
 
 ## Why the classes cannot simply be installed
 
@@ -101,17 +101,34 @@ value immediately but the setting is lost on reboot.
 
 ## Rebuilding the APK
 
-```bash
-source build/envsetup.sh
-lunch uwu_songyuan-cp2a-user
-device/xiaomi/songyuan/mishim/scripts/apply-shim.sh
+The shim is applied by the device tree's extraction pipeline, so there is no
+separate build step to remember. `device/xiaomi/songyuan/extract-files.py`
+registers it as a blob fixup:
+
+```python
+'product/app/MiSound/MiSound.apk': blob_fixup()
+    .patch_file('mishim/patch.py'),
 ```
 
-The script compiles the stub, the Kotlin and Java shims, merges the shim classes
-into the APK's main dex with d8 (a secondary dex is rejected by ART: the merged
-archive trips `Out-of-order string_ids` if you try to rename packages after the
-fact), then zipaligns, signs and writes the result back into
-`vendor/xiaomi/songyuan/proprietary/product/app/MiSound/MiSound.apk`.
+`mishim/patch.py` compiles the stub, the Kotlin and Java shims, merges the shim
+classes into the APK's main dex with d8 (a secondary dex is rejected by ART: the
+merged archive trips `Out-of-order string_ids` if you try to rename packages
+after the fact), then zipaligns, signs with the platform key and writes the
+result back over the extracted blob.
+
+Running the usual extraction command regenerates it:
+
+```bash
+cd device/xiaomi/songyuan
+./extract-files.py -n <path to stock dump>
+```
+
+While iterating on the shim sources the same code can be run directly against a
+pristine APK, without a full extraction:
+
+```bash
+python3 device/xiaomi/songyuan/mishim/patch.py /path/to/MiSound.apk
+```
 
 ## Verification on device
 
