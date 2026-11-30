@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+
+// Stock IFAAService (used by Alipay's IFAA fingerprint payment).
+//
+// The tree also carries a Kotlin reimplementation in
+// hardware/xiaomi/packages/IFAAService. That one only links the HIDL interface
+// vendor.xiaomi.hardware.mlipay@1.1, which this platform does not ship (it has
+// the AIDL variant only), so every IFAA call failed with
+// "IMlipayService AIDL daemon interface is not available" and Alipay reported
+// "指纹服务暂不可用".
+//
+// The stock binary uses the AIDL interface and works, so install it instead and
+// override the source module of the same package name.
+android_app_import {
+    name: "IFAAServiceStock",
+    apk: "IFAAService.apk",
+    certificate: "platform",
+    overrides: ["IFAAService"],
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}

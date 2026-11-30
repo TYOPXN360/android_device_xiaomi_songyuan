@@ -34,10 +34,14 @@ PRODUCT_PACKAGES := $(filter-out libsensinghubapi-prop,$(PRODUCT_PACKAGES))
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/camera/libsensinghubapi-prop.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libsensinghubapi-prop.so
 
-# Camera
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator-V1-ndk.vendor \
     vendor.qti.hardware.camera.offlinecamera-V2-ndk.vendor
+
+# Stock IFAAService: the tree's Kotlin reimplementation only links the HIDL
+# mlipay interface, which this platform does not ship, so IFAA (Alipay
+# fingerprint payment) could never reach the HAL. See prebuilt/IFAAService.
+PRODUCT_PACKAGES += IFAAServiceStock
 
 # Display
 # songyuan's composer-service links composer3-V4-ndk; sm8850-common installs
