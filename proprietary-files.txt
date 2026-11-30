@@ -129,6 +129,7 @@ odm/lib64/bm6a81v08s14n99.bin
 odm/lib64/bm6a81v08s14n100.bin
 odm/lib64/bm6a81v08s14n101.bin
 odm/lib64/bm6a81v08s14n102.bin
+product/app/IFAAService/IFAAService.apk
 vendor/etc/hrtf5c.bin
 vendor/lib/rfsa/adsp/chre_qsh_shim.so
 odm/lib/rfsa/adsp/libadsp_jpege_skel.so
