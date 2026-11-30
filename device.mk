@@ -75,7 +75,8 @@ PRODUCT_COPY_FILES += \
 # signature|privileged permissions must be allowlisted, otherwise system_server
 # aborts in AppIdPermissionPolicy.onSystemReady() on user builds.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-xiaomi-ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-xiaomi-ext.xml
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-xiaomi-ext.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-xiaomi-ext.xml \
+    $(LOCAL_PATH)/configs/permissions/hiddenapi-ifaa.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/hiddenapi-ifaa.xml
 
 
 # Properties

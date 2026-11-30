@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<config>
+    <!--
+      org.ifaa.aidl.manager (IFAA fingerprint payment, used by Alipay) reaches
+      the Xiaomi Mlipay HAL through reflection:
+
+          Class.forName("android.os.ServiceManager")
+                .getDeclaredMethod("waitForService", String.class)
+
+      ServiceManager.waitForService is flagged "blocked" in hiddenapi-flags, so
+      the reflective lookup throws and the service silently falls back to the
+      HIDL interface vendor.xiaomi.hardware.mlipay@1.1, which this platform does
+      not ship - Alipay then reports "指纹服务不可用" and payment falls back to
+      the password.
+
+      Stock exempts the package (MIUI ships its own hidden-api whitelist). This
+      sysconfig entry does the same, officially supported by SystemConfig
+      (hidden-api-whitelisted-app).
+    -->
+    <hidden-api-whitelisted-app package="org.ifaa.aidl.manager" />
+</config>
