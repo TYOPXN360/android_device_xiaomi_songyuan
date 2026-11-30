@@ -299,6 +299,12 @@ blob_fixups: blob_fixups_user_type = {
     # truth for how the shipped APK is produced.
     'product/app/MiSound/MiSound.apk': blob_fixup()
         .patch_file('mishim/patch.py'),
+    # The stock rc starts the Novatek visual display processor through
+    # `class hal`, so it always ran regardless of the user switch. Disable it
+    # here and let init.songyuan.display.rc start it from
+    # persist.sys.disp_enhance instead.
+    'odm/etc/init/vendor.novatek.hardware.visdisplaysrv-service.rc': blob_fixup()
+        .regex_replace('##disabled', 'disabled'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

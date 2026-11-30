@@ -18,3 +18,11 @@ on property:persist.sys.disp_enhance=1
 
 on property:persist.sys.disp_enhance=0
     stop hal_visdisplaysrv_default
+
+# The service is declared "disabled" now, so it no longer starts by itself at
+# boot; these mirror the persisted switch once the boot trigger fires.
+on boot && property:persist.sys.disp_enhance=1
+    start hal_visdisplaysrv_default
+
+on boot && property:persist.sys.disp_enhance=0
+    stop hal_visdisplaysrv_default
