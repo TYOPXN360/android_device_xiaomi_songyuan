@@ -1,1 +1,3 @@
 persist.sys.rear_light.    u:object_r:rear_light_prop:s0 prefix
+# Marketing name, exposed to apps like MIUI does (BakaSU reads it first).
+ro.product.marketname u:object_r:build_prop:s0 exact string

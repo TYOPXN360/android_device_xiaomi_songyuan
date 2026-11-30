@@ -40,6 +40,19 @@ PRODUCT_SYSTEM_MANUFACTURER := Xiaomi
 PRODUCT_SYSTEM_MODEL := missi
 PRODUCT_SYSTEM_NAME := missi
 
+# Stock exposes the marketing name through ro.product.marketname; apps such as
+# the KernelSU manager read that first and only fall back to
+# "<manufacturer> <brand> <model>" when it is empty (BakaSU
+# HomeRuntimeRepository.getDeviceModel does exactly this). MIUI sets it at
+# runtime, AOSP does not, so provide it from /system build.prop.
+#
+# AOSP's plat property_contexts has no rule for ro.product.marketname, so it
+# would land on the default label and init would be denied; sepolicy/private/
+# property_contexts labels it build_prop (public type, init may set it).
+# Build.MODEL itself stays at the stock value M098FE.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.product.marketname=REDMI K100 Pro Max
+
 # Songyuan uses the ST54L NFC controller. Remove NXP NFC packages and copy
 # rules after all inherited products have been evaluated.
 PRODUCT_PACKAGES := $(filter-out android.hardware.nfc2-service.nxp android.hardware.nqnfc-service.nxp nqnfcinfo nfc2-service-nxp.xml,$(PRODUCT_PACKAGES))

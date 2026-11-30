@@ -121,11 +121,13 @@ ro.vendor.seaaudio.model=/odm/etc/TcnRecordmodel_8850_w8a16pcq_qnn2_33_0_nhwc.mi
 
 # Device identifiers, aligned with stock /odm/etc/build.prop (CN SKU, formerly
 # supplied by the dead odm_CN.prop import).
-# Stock uses the partition-namespaced spellings here; the bare ro.product.*
-# variants are not shipped by stock and are ignored by init when they come from
-# a partition build.prop, so write the namespaced keys instead.
-ro.product.odm.marketname=REDMI K100 Pro Max
-ro.product.odm.cert=M098FE
+#
+# NOTE: ro.product.odm.marketname / ro.product.odm.cert cannot be set from here.
+# property_contexts only labels the five generated keys
+# (ro.product.odm.{brand,device,manufacturer,model,name} -> build_odm_prop);
+# anything else under that prefix falls to the default label and init is denied,
+# which is why these two were silently ignored before. The user-visible model
+# name is provided by ro.product.model in PRODUCT_SYSTEM_PROPERTIES instead.
 
 # SoC model, on /odm like stock (manufacturer is on /vendor).
 ro.soc.model=SM8850
