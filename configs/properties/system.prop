@@ -1,0 +1,19 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Marketing name, exposed the same way MIUI does it at runtime.
+#
+# Apps such as the KernelSU manager read this before falling back to
+# "<manufacturer> <brand> <model>" (BakaSU HomeRuntimeRepository.getDeviceModel),
+# which is why the stock ROM shows "REDMI K100 Pro Max" while the model number
+# stays M098FE.
+#
+# This lives in a prop file rather than PRODUCT_SYSTEM_PROPERTIES because that
+# variable is a whitespace-separated list: a value containing spaces would be
+# split into separate entries ("REDMI", "K100", "Pro", "Max"), which is exactly
+# what happened on the first attempt.
+# The matching property_contexts rule (build_prop) is in
+# sepolicy/private/property_contexts.
+ro.product.marketname=REDMI K100 Pro Max
