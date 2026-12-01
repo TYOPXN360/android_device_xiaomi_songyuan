@@ -2,6 +2,8 @@
 ## Every entry, optional ones included, resolves against that dump.
 
 # ACDBs
+odm/bin/hw/android.hardware.security.keymint-service.strongbox-thales
+odm/bin/hw/android.hardware.weaver-service.thales
 odm/etc/acdbdata/Mi/Ext_AiOff_fixed.eai
 odm/etc/acdbdata/Mi/Ext_fixed_v5.eai
 odm/etc/acdbdata/Mi/fusion_8850.eai
@@ -30,6 +32,12 @@ odm/etc/audio/mis_spk.bin
 odm/etc/audio/misound_karaoke_res.bin
 odm/etc/audio/misound_karaokemix_res.bin
 odm/etc/audio/misoundsa_spk_config.bin
+odm/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc
+odm/etc/init/android.hardware.weaver-service.thales.rc
+odm/etc/permissions/android.hardware.strongbox_keystore-thales.xml
+odm/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml
+odm/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
+odm/etc/vintf/manifest/android.hardware.weaver-service.thales.xml
 odm/lib/rfsa/adsp/libcomputation_optics_hexagon_skel.so
 odm/lib/rfsa/adsp/libaisupernight_ellc_cdsp_skel.so
 odm/lib/rfsa/adsp/libmialgo_ai_process_cdsp_skel.so
@@ -129,6 +137,12 @@ odm/lib64/bm6a81v08s14n99.bin
 odm/lib64/bm6a81v08s14n100.bin
 odm/lib64/bm6a81v08s14n101.bin
 odm/lib64/bm6a81v08s14n102.bin
+odm/lib64/ese_weaver_thales.so
+odm/lib64/libjc_keymint-thales.so
+odm/lib64/libjc_keymint_transport-thales.so
+odm/lib64/libjc_weaver_transport.so
+odm/lib64/libkeymint_empty-thales.so
+odm/lib64/libweaver_empty-thales.so
 vendor/etc/hrtf5c.bin
 vendor/lib/rfsa/adsp/chre_qsh_shim.so
 odm/lib/rfsa/adsp/libadsp_jpege_skel.so
@@ -1751,8 +1765,8 @@ odm/lib64/liblegendmsg.so
 # nothing registers android.hardware.gnss.IGnss/default and there is no GPS.
 odm/bin/hw/android.hardware.gnss-aidl-service-qti;MAKE_COPY_RULE_ONLY
 odm/etc/init/android.hardware.gnss-aidl-service-qti.rc
-odm/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml;EXTRACT_ONLY
-odm/etc/vintf/manifest/vendor.qti.gnss-service.xml;EXTRACT_ONLY
+odm/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml
+odm/etc/vintf/manifest/vendor.qti.gnss-service.xml
 odm/lib64/vendor.qti.gnss-V8-ndk.so;MAKE_COPY_RULE_ONLY
 odm/lib64/vendor.qti.gnss-service.so;MAKE_COPY_RULE_ONLY
 

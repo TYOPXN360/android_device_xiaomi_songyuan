@@ -18,6 +18,17 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
+
+# Play device certification / Play Integrity BASIC: report the stock build
+# identity instead of the uwu one. Stock has no literal ro.build.fingerprint in
+# its build.prop files - init derives it from ro.product.* (odm first) plus
+# ro.build.version.*, which yields exactly the value below. With the uwu
+# identity (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the
+# device as uncertified.
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys \
+    BuildDesc=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
+
 # Inherit from sm8650-common
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)
 
@@ -223,3 +234,6 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/cust/cn/cust.prop:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/cust/cn/cust.prop
 
+
+# Thales ST54L StrongBox: keep RKP-only provisioning for strongbox, as stock does.
+PRODUCT_PRODUCT_PROPERTIES += remote_provisioning.strongbox.rkp_only=true

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!--
+        Face unlock animation origin.
+
+        SystemUI derives the biometric ripple / face-scanning animation origin from
+        FacePropertyRepository.cameraInfo, which is built by loadCameraInfo() out of
+        config_protectedCameraId + config_face_auth_props. Both are empty in AOSP, so
+        cameraInfo is null, sensorLocation ends up null and the animation is drawn
+        from (0, 0) - the top-left corner.
+
+        songyuan's front camera is the logical id 1 (its camera HAL reports
+        "device@1.1/vendor_qti/1" with Facing: Front) and sits in a top-centre
+        punch hole: config_mainBuiltInDisplayCutout in FrameworksResSongyuan is
+        "M 0,0 H -31 V 144 H 31 V 0 H 0 Z", i.e. x 569..631 / y 0..144 in the
+        natural 1200x2608 panel coordinates. Its centre is therefore (600, 72)
+        with a 31 px radius, which is exactly what the ripple expects (the point
+        is in top-left-origin natural coordinates and gets rotated by
+        RotationUtils.rotatePoint afterwards).
+    -->
+    <string translatable="false" name="config_protectedCameraId">1</string>
+    <integer-array name="config_face_auth_props">
+        <!-- sensorLocationX -->
+        <item>600</item>
+        <!-- sensorLocationY -->
+        <item>72</item>
+        <!-- sensorRadius -->
+        <item>31</item>
+    </integer-array>
+</resources>
