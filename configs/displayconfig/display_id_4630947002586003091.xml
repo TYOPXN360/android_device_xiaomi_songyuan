@@ -276,10 +276,23 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
       </point>
     </sdrHdrRatioMap>
   </highBrightnessMode>
-  <screenBrightnessRampFastDecrease>0.06</screenBrightnessRampFastDecrease>
-  <screenBrightnessRampFastIncrease>0.06</screenBrightnessRampFastIncrease>
-  <screenBrightnessRampSlowDecrease>0.04</screenBrightnessRampSlowDecrease>
-  <screenBrightnessRampSlowIncrease>0.04</screenBrightnessRampSlowIncrease>
-  <screenBrightnessRampIncreaseMaxMillis>3000</screenBrightnessRampIncreaseMaxMillis>
-  <screenBrightnessRampDecreaseMaxMillis>3000</screenBrightnessRampDecreaseMaxMillis>
+  <!-- Brightness ramp (units of HLG brightness per second). The framework computes
+       duration = min(delta / rate, maxMillis) in DisplayPowerController + RampAnimator,
+       so a *larger* rate means a shorter, more abrupt transition.
+
+       The previous values (0.06 / 0.04 with a 3000 ms cap) made every ordinary
+       auto-brightness step finish in 0.3 .. 0.8 s (delta 0.02 -> 0.33 s, delta 0.05 ->
+       0.83 s), which reads as the brightness snapping to its new level in one go
+       instead of gliding. The light sensor only needs ~1 s to settle, so the ramp -
+       not the debounce - is what has to carry the smoothness.
+
+       Lower rates + a longer cap give a consistent, visible glide while still starting
+       to move immediately: delta 0.02 -> ~0.8 s, delta 0.05 -> ~2 s, large swings ->
+       4 s. Raise/lower these if it feels too slow/fast. -->
+  <screenBrightnessRampFastDecrease>0.03</screenBrightnessRampFastDecrease>
+  <screenBrightnessRampFastIncrease>0.025</screenBrightnessRampFastIncrease>
+  <screenBrightnessRampSlowDecrease>0.025</screenBrightnessRampSlowDecrease>
+  <screenBrightnessRampSlowIncrease>0.02</screenBrightnessRampSlowIncrease>
+  <screenBrightnessRampIncreaseMaxMillis>4000</screenBrightnessRampIncreaseMaxMillis>
+  <screenBrightnessRampDecreaseMaxMillis>3500</screenBrightnessRampDecreaseMaxMillis>
 </displayConfiguration>
