@@ -25,7 +25,16 @@ PRODUCT_COPY_FILES += \
 # ro.build.version.*, which yields exactly the value below. With the uwu
 # identity (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the
 # device as uncertified.
+#
+# DeviceProduct also brings Build.PRODUCT (and ro.product.<part>.name for
+# odm/vendor/product/system_ext) back to the stock "songyuan". It does NOT
+# affect `lunch`: product selection uses TARGET_PRODUCT (PRODUCT_NAME :=
+# uwu_songyuan in AndroidProducts.mk) and this key is only consumed by
+# build/soong/scripts/gen_build_prop.py when emitting build.prop.
+# Note /system is special-cased there (DeviceProduct := SystemName), so
+# ro.product.system.name stays "missi" as on stock.
 PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=songyuan \
     BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys \
     BuildDesc=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
 
