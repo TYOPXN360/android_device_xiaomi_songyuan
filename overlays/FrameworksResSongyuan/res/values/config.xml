@@ -415,9 +415,21 @@
          for debouncing the light sensor.  Different constants are used to debounce the light sensor
          when adapting to brighter or darker environments.  This parameter controls how quickly
          brightness changes occur in response to an observed change in light level that exceeds the
-         hysteresis threshold. -->
-    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
+         hysteresis threshold.
+
+         Stock MIUI ships 1000/1000 here, but it also runs its own brightness algorithm
+         (miui.autobrightness) on top; we only have AOSP's AutomaticBrightnessController, so the
+         stock value makes every transient jump straight through. Measured on the glsx ALS
+         (handle 0x33): 13.35 -> 19.32 -> 67.61 -> 44.17 -> 23.40 -> 13.22 within ~3 s, i.e. a
+         5x spike lasting under a second. That is what users see as "jumps to full brightness in
+         one step". Restore the AOSP defaults, which are tuned for exactly this shape of sensor
+         data. -->
+    <integer name="config_autoBrightnessBrighteningLightDebounce">4000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">8000</integer>
+
+    <!-- Sample the light sensor at 250 ms (AOSP default). The MMA/driver default is much slower
+         and produces the erratic 1 s .. 45 s event spacing seen in dumpsys sensorservice. -->
+    <integer name="config_autoBrightnessLightSensorRate">250</integer>
 
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
