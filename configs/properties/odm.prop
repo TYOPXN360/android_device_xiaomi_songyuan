@@ -143,8 +143,8 @@ ro.product.name_for_attestation=songyuan
 # NOTE: ro.product.odm.name is generated from PRODUCT_NAME (uwu_songyuan) and
 # cannot be redefined here - post_process_props rejects a duplicate sysprop with
 # a different value unless BUILD_BROKEN_DUP_SYSPROP is set. The stock value
-# (songyuan) is provided two ways instead: ro.product.name_for_attestation
-# below (what keymaster/Play Integrity read) and the DeviceProduct override in
-# device.mk, which makes the generated ro.product.odm.name itself "songyuan".
+# (songyuan) is therefore provided through ro.product.name_for_attestation
+# above, which is what keymaster/Play Integrity read. Build.PRODUCT keeps the
+# lunch target name.
 bluetooth.device.default_name=Redmi K100 Pro Max
 vendor.usb.product_string=Redmi K100 Pro Max

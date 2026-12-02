@@ -26,15 +26,17 @@ PRODUCT_COPY_FILES += \
 # identity (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the
 # device as uncertified.
 #
-# DeviceProduct also brings Build.PRODUCT (and ro.product.<part>.name for
-# odm/vendor/product/system_ext) back to the stock "songyuan". It does NOT
-# affect `lunch`: product selection uses TARGET_PRODUCT (PRODUCT_NAME :=
-# uwu_songyuan in AndroidProducts.mk) and this key is only consumed by
-# build/soong/scripts/gen_build_prop.py when emitting build.prop.
-# Note /system is special-cased there (DeviceProduct := SystemName), so
-# ro.product.system.name stays "missi" as on stock.
+# Only the fingerprint and description are overridden. Do NOT add
+# DeviceProduct=songyuan here: it is honoured by
+# build/soong/scripts/gen_build_prop.py but NOT by the legacy
+# build/make/core/sysprop.mk rule that emits /vendor/build.prop, so odm,
+# product and system_ext would say "songyuan" while vendor still says
+# "uwu_songyuan". That inconsistent ro.product.*.name set makes the device
+# hang in init before surfaceflinger and before adbd (no boot animation, no
+# adb, no panic - just the bootloader logo). BuildFingerprint is enough for
+# Play certification anyway, and Build.PRODUCT is also reported per partition
+# through ro.product.name_for_attestation (configs/properties/odm.prop).
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    DeviceProduct=songyuan \
     BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys \
     BuildDesc=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
 
