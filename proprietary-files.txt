@@ -34,6 +34,8 @@ odm/etc/audio/misound_karaokemix_res.bin
 odm/etc/audio/misoundsa_spk_config.bin
 odm/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc
 odm/etc/init/android.hardware.weaver-service.thales.rc
+odm/etc/permissions/android.hardware.nfc.ese.xml
+odm/etc/permissions/android.hardware.se.omapi.ese.xml
 odm/etc/permissions/android.hardware.strongbox_keystore-thales.xml
 odm/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml
 odm/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
