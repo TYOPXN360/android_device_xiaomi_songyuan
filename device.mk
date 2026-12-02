@@ -20,25 +20,32 @@ PRODUCT_COPY_FILES += \
 
 
 # Play device certification / Play Integrity BASIC: report the stock build
-# identity instead of the uwu one. Stock has no literal ro.build.fingerprint in
-# its build.prop files - init derives it from ro.product.* (odm first) plus
+# fingerprint instead of the uwu one. Stock has no literal ro.build.fingerprint
+# in its build.prop files - init derives it from ro.product.* (odm first) plus
 # ro.build.version.*, which yields exactly the value below. With the uwu
 # identity (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the
 # device as uncertified.
 #
-# Only the fingerprint and description are overridden. Do NOT add
-# DeviceProduct=songyuan here: it is honoured by
-# build/soong/scripts/gen_build_prop.py but NOT by the legacy
-# build/make/core/sysprop.mk rule that emits /vendor/build.prop, so odm,
-# product and system_ext would say "songyuan" while vendor still says
-# "uwu_songyuan". That inconsistent ro.product.*.name set makes the device
-# hang in init before surfaceflinger and before adbd (no boot animation, no
-# adb, no panic - just the bootloader logo). BuildFingerprint is enough for
-# Play certification anyway, and Build.PRODUCT is also reported per partition
-# through ro.product.name_for_attestation (configs/properties/odm.prop).
+# Only BuildFingerprint is set, and it must stay free of spaces. The legacy
+# build/make/core/sysprop.mk rule that emits /vendor/build.prop executes this
+# list as a plain shell assignment:
+#
+#     BuildFingerprint=Redmi/songyuan/... ;   <- assignment, persists
+#
+# so a value containing a space turns the whole line into
+# "<assignments> <command>", the assignments never reach the shell, and every
+# override silently falls back to the default for that partition. That is how
+# /vendor ended up with ro.vendor.build.fingerprint=Redmi/uwu_songyuan/...
+# while /system had the stock value. A previous BuildDesc entry (whose value
+# does contain spaces) triggered exactly that, and the resulting cross-partition
+# mismatch made the device hang in init before surfaceflinger and adbd.
+#
+# Do not add DeviceProduct either: gen_build_prop.py honours it but sysprop.mk
+# does not, which again splits ro.product.<part>.name between "songyuan" and
+# "uwu_songyuan". Build.PRODUCT already reaches keymaster/Play Integrity as
+# ro.product.name_for_attestation (see configs/properties/odm.prop).
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys \
-    BuildDesc=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
+    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
 
 # Inherit from sm8650-common
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)
