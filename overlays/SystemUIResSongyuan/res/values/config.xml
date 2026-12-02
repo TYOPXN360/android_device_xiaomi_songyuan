@@ -23,6 +23,29 @@
         RotationUtils.rotatePoint afterwards).
     -->
     <string translatable="false" name="config_protectedCameraId">1</string>
+
+    <!--
+        Set together with config_protectedCameraId, otherwise SystemUI crashes.
+
+        As soon as config_protectedCameraId is non-empty,
+        CameraProtectionLoaderImpl.loadCameraProtectionInfoList() stops returning
+        early and parses config_frontBuiltInDisplayCutoutProtection as path data:
+
+            PathParser.createPathFromPathData(context.getString(pathRes).trim())
+
+        That resource is empty in AOSP, and PathParser throws
+        "Path string cannot be empty", which is rethrown as
+        IllegalArgumentException("Invalid protection path"). It happens on the
+        ScreenDecorations thread during startup, so SystemUI dies before first
+        frame, ActivityManager sees "crashed too many times" and RescueParty
+        reboots the device: boot animation, then reboot, no obvious cause.
+
+        The resource is the outline SystemUI draws over the camera when the
+        front camera is active, in the same top-centre coordinate space as
+        config_mainBuiltInDisplayCutout, so the cutout path is the right value.
+    -->
+    <string translatable="false" name="config_frontBuiltInDisplayCutoutProtection">M 0,0 H -31 V 144 H 31 V 0 H 0 Z</string>
+
     <integer-array name="config_face_auth_props">
         <!-- sensorLocationX -->
         <item>600</item>
