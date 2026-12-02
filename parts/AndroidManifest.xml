@@ -120,6 +120,28 @@
                 android:value="@string/sound_effect_entry_summary" />
         </activity>
 
-    </application>
+            <activity
+            android:name=".display.EyeCareSettingsActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:label="@string/eye_care_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-8" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="category_other" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:value="@string/eye_care_entry_summary" />
+        </activity>
+
+</application>
 </manifest>
 

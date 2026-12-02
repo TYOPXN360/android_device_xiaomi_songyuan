@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/eye_care_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="eye_care_enable"
+        android:title="@string/eye_care_switch_title"
+        android:summary="@string/eye_care_switch_summary" />
+
+    <PreferenceCategory
+        android:key="eye_care_category"
+        android:title="@string/eye_care_category_title"
+        android:persistent="false">
+
+        <!-- 0..255 is what DisplayEffectBase::HandleEyeCare accepts; 0 disables. -->
+        <SeekBarPreference
+            android:key="eye_care_level"
+            android:title="@string/eye_care_level_title"
+            android:summary="@string/eye_care_level_summary"
+            android:max="255"
+            android:min="1"
+            android:dependency="eye_care_enable"
+            app:showSeekBarValue="true"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+        <!-- HandlePaperMode accepts 0..2 and rejects anything else. -->
+        <ListPreference
+            android:key="eye_care_paper"
+            android:title="@string/eye_care_paper_title"
+            android:entries="@array/eye_care_paper_entries"
+            android:entryValues="@array/eye_care_paper_values"
+            android:defaultValue="0" />
+
+        <SwitchPreferenceCompat
+            android:key="eye_care_dc"
+            android:title="@string/eye_care_dc_title"
+            android:summary="@string/eye_care_dc_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>

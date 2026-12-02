@@ -53,4 +53,27 @@
     <string name="sound_effect_headset_summary">Headset type and compensation</string>
     <string name="sound_effect_settings_title">Sound effects</string>
     <string name="sound_effect_settings_summary">Equalizer, Dirac and headset effects</string>
+    <!-- Eye care / 青山护眼 -->
+    <string name="eye_care_title">Eye care</string>
+    <string name="eye_care_entry_summary">Xiaomi Vision Care: eye comfort, paper mode and DC dimming</string>
+    <string name="eye_care_switch_title">Eye comfort</string>
+    <string name="eye_care_switch_summary">Warm the screen to reduce blue light</string>
+    <string name="eye_care_category_title">Settings</string>
+    <string name="eye_care_level_title">Strength</string>
+    <string name="eye_care_level_summary">0 disables the effect</string>
+    <string name="eye_care_paper_title">Paper mode</string>
+    <string name="eye_care_dc_title">DC dimming</string>
+    <string name="eye_care_dc_summary">Drive the panel with constant current instead of PWM</string>
+
+    <string-array name="eye_care_paper_entries">
+        <item>Off</item>
+        <item>Paper 1</item>
+        <item>Paper 2</item>
+    </string-array>
+    <string-array name="eye_care_paper_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>
+
