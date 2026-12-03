@@ -26,3 +26,22 @@ on boot && property:persist.sys.disp_enhance=1
 
 on boot && property:persist.sys.disp_enhance=0
     stop hal_visdisplaysrv_default
+
+# Xiaomi miweaver / authsecret daemon (vendor.xiaomi.hardware.authsecretd).
+#
+# The stock /odm rc declares the service as "miweaver_hal_service" (disabled,
+# oneshot) but starts a different name:
+#
+#   on property:sys.boot_completed=1
+#       start vendor.xiaomi.hardware.authsecretd
+#
+# No service with that name exists in any stock init file, so the daemon never
+# runs and the vendor weaver HAL logs
+#
+#   Weaver-service-default: AuthSecret service unavailable for slot 0.
+#   AuthSecret service unavailable for slot 0. Task abandoned.
+#
+# Start it with its real name so the weaver can bind slot 0 to the user
+# credential.
+on property:sys.boot_completed=1
+    start miweaver_hal_service
