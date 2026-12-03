@@ -17,16 +17,19 @@
         android:title="@string/eye_care_category_title"
         android:persistent="false">
 
-        <!-- 0..255 is what DisplayEffectBase::HandleEyeCare accepts; 0 disables. -->
-        <SeekBarPreference
+        <!--
+            Same widget AOSP Settings uses for its sliders (Material 3).
+            SeekBarPreference renders the legacy seek bar with a numeric box, which
+            looks nothing like the stock/System slider.
+            Range is a percentage; the HAL takes 0..255 (see EyeCareController).
+        -->
+        <com.android.settingslib.widget.SliderPreference
             android:key="eye_care_level"
             android:title="@string/eye_care_level_title"
             android:summary="@string/eye_care_level_summary"
-            android:max="255"
-            android:min="1"
-            android:dependency="eye_care_enable"
-            app:showSeekBarValue="true"
-            xmlns:app="http://schemas.android.com/apk/res-auto" />
+            android:min="0"
+            android:max="100"
+            android:dependency="eye_care_enable" />
 
         <!-- HandlePaperMode accepts 0..2 and rejects anything else. -->
         <ListPreference

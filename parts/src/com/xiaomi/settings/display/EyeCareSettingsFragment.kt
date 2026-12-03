@@ -10,10 +10,10 @@ import android.os.Bundle
 import android.util.Log
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.SeekBarPreference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settingslib.widget.MainSwitchPreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
+import com.android.settingslib.widget.SliderPreference
 import com.xiaomi.settings.R
 
 class EyeCareSettingsFragment :
@@ -26,13 +26,15 @@ class EyeCareSettingsFragment :
         private const val KEY_LEVEL = "eye_care_level"
         private const val KEY_PAPER = "eye_care_paper"
         private const val KEY_DC = "eye_care_dc"
-        private const val DEFAULT_LEVEL = 128
+
+        /** Percentage, matching the slider range in settings_eye_care.xml. */
+        private const val DEFAULT_PERCENT = 50
     }
 
     private lateinit var prefs: android.content.SharedPreferences
 
     private val master by lazy { findPreference<MainSwitchPreference>(KEY_ENABLE)!! }
-    private val level by lazy { findPreference<SeekBarPreference>(KEY_LEVEL)!! }
+    private val level by lazy { findPreference<SliderPreference>(KEY_LEVEL)!! }
     private val paper by lazy { findPreference<ListPreference>(KEY_PAPER)!! }
     private val dc by lazy { findPreference<SwitchPreferenceCompat>(KEY_DC)!! }
 
@@ -43,7 +45,7 @@ class EyeCareSettingsFragment :
         prefs = context.getSharedPreferences(EyeCareController.PREFS, Context.MODE_PRIVATE)
 
         master.isChecked = prefs.getBoolean(EyeCareController.KEY_ENABLED, false)
-        level.value = prefs.getInt(EyeCareController.KEY_LEVEL, DEFAULT_LEVEL)
+        level.setValue(prefs.getInt(EyeCareController.KEY_LEVEL, DEFAULT_PERCENT))
         paper.value = prefs.getInt(EyeCareController.KEY_PAPER, 0).toString()
         dc.isChecked = prefs.getBoolean(EyeCareController.KEY_DC, false)
 
@@ -67,23 +69,27 @@ class EyeCareSettingsFragment :
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
-        val ctx = requireContext()
         when (preference) {
             master -> {
                 val on = newValue as Boolean
                 prefs.edit().putBoolean(EyeCareController.KEY_ENABLED, on).apply()
-                EyeCareController.setEyeCareLevel(if (on) level.value else 0)
+                EyeCareController.setEyeCarePercent(if (on) level.getValue() else 0)
                 level.isEnabled = on
             }
             level -> {
-                val v = newValue as Int
-                prefs.edit().putInt(EyeCareController.KEY_LEVEL, v).apply()
-                if (master.isChecked) EyeCareController.setEyeCareLevel(v)
+                val percent = newValue as Int
+                prefs.edit().putInt(EyeCareController.KEY_LEVEL, percent).apply()
+                if (master.isChecked) EyeCareController.setEyeCarePercent(percent)
             }
             paper -> {
-                val v = (newValue as String).toIntOrNull() ?: 0
-                prefs.edit().putInt(EyeCareController.KEY_PAPER, v).apply()
-                EyeCareController.setPaperMode(v)
+                val value = newValue as String
+                // Commit the new value first: entry/entryValues still describe the
+                // previous selection at this point, which made the summary show the
+                // value the user just left (Off <-> Paper 1 <-> Paper 2).
+                paper.value = value
+                val mode = value.toIntOrNull() ?: 0
+                prefs.edit().putInt(EyeCareController.KEY_PAPER, mode).apply()
+                EyeCareController.setPaperMode(mode)
                 updatePaperSummary()
             }
             dc -> {

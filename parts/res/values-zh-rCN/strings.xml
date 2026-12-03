@@ -53,4 +53,22 @@
     <string name="sound_effect_headset_summary">耳机类型与听感补偿</string>
     <string name="sound_effect_settings_title">音质音效</string>
     <string name="sound_effect_settings_summary">均衡器、Dirac 与耳机音效</string>
+    <!-- 护眼（青山护眼 / Vision Care） -->
+    <string name="eye_care_title">护眼</string>
+    <string name="eye_care_entry_summary">青山护眼：护眼色温、纸质护眼与 DC 调光</string>
+    <string name="eye_care_switch_title">护眼模式</string>
+    <string name="eye_care_switch_summary">暖色调显示，降低蓝光强度</string>
+    <string name="eye_care_category_title">设置</string>
+    <string name="eye_care_level_title">护眼强度</string>
+    <string name="eye_care_level_summary">数值越大，效果越明显；0 表示关闭</string>
+    <string name="eye_care_paper_title">纸质护眼</string>
+    <string name="eye_care_dc_title">DC 调光</string>
+    <string name="eye_care_dc_summary">以恒定电流驱动面板，替代 PWM 调光</string>
+
+    <string-array name="eye_care_paper_entries">
+        <item>关闭</item>
+        <item>纸质 1</item>
+        <item>纸质 2</item>
+    </string-array>
 </resources>
+

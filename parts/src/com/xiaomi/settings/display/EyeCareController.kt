@@ -97,6 +97,13 @@ object EyeCareController {
     fun setEyeCareLevel(level: Int): Result =
         setFeature(FEATURE_EYE_CARE, level.coerceIn(0, 255))
 
+    /**
+     * @param percent 0..100 as shown by the slider; 0 turns the effect off.
+     * The HAL wants 0..255, so the percentage is scaled here.
+     */
+    fun setEyeCarePercent(percent: Int): Result =
+        setEyeCareLevel(Math.round(percent.coerceIn(0, 100) * 255f / 100f))
+
     // --- paper mode -------------------------------------------------------
 
     /** @param mode 0 = off, 1..2 = paper strength. */
@@ -115,8 +122,8 @@ object EyeCareController {
      */
     fun restore(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val level = prefs.getInt(KEY_LEVEL, 0)
-        setEyeCareLevel(level)
+        // KEY_LEVEL holds the slider percentage (0..100), not the raw 0..255.
+        setEyeCarePercent(prefs.getInt(KEY_LEVEL, 0))
         setPaperMode(prefs.getInt(KEY_PAPER, 0))
         if (prefs.getBoolean(KEY_DC, false)) {
             setDcDimming(true)
@@ -125,7 +132,7 @@ object EyeCareController {
 
     const val PREFS = "eye_care"
     const val KEY_ENABLED = "enabled"
-    const val KEY_LEVEL = "level"
+    const val KEY_LEVEL = "level_percent"
     const val KEY_PAPER = "paper"
     const val KEY_DC = "dc"
 
