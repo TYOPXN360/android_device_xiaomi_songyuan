@@ -12,7 +12,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/uwu/config/common.mk)
+$(call inherit-product, vendor/lineage/config/common.mk)
 
 # Inherit from songyuan device.
 $(call inherit-product, device/xiaomi/songyuan/device.mk)
@@ -25,7 +25,7 @@ endif
 
 ## Device identifier
 PRODUCT_DEVICE := songyuan
-PRODUCT_NAME := uwu_songyuan
+PRODUCT_NAME := lineage_songyuan
 PRODUCT_BRAND := Redmi
 PRODUCT_MODEL := M098FE
 PRODUCT_MANUFACTURER := Xiaomi

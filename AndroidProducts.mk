@@ -5,4 +5,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/uwu_songyuan.mk
+    $(LOCAL_DIR)/lineage_songyuan.mk
