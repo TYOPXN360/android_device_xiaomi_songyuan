@@ -19,26 +19,27 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
 
 
-# Play device certification / Play Integrity BASIC: report the stock build
-# fingerprint instead of the uwu one. Stock has no literal ro.build.fingerprint
-# in its build.prop files - init derives it from ro.product.* (odm first) plus
-# ro.build.version.*, which yields exactly the value below. With the uwu
-# identity (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the
-# device as uncertified.
+# Play device certification / Play Integrity: report stock's build fingerprint
+# instead of the uwu one. With the uwu identity
+# (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the device as
+# uncertified.
 #
-# Only BuildFingerprint is set, and it must stay free of spaces. The legacy
-# build/make/core/sysprop.mk rule that emits /vendor/build.prop executes this
-# list as a plain shell assignment:
+# Stock has no literal ro.build.fingerprint in its build.prop files - init
+# derives it from ro.product.* (odm first) plus ro.build.version.*, which
+# yields exactly the value below. BuildFingerprint must stay free of spaces:
+# the legacy sysprop.mk rule emits /vendor/build.prop as a plain shell
+# assignment, so a space in the value breaks the assignment, every override
+# silently falls back to the default for that partition, and the resulting
+# cross-partition mismatch hangs the device in init before surfaceflinger and
+# adbd. That is exactly what a previous BuildDesc entry caused.
 #
-#     BuildFingerprint=Redmi/songyuan/... ;   <- assignment, persists
-#
-# so a value containing a space turns the whole line into
-# "<assignments> <command>", the assignments never reach the shell, and every
-# override silently falls back to the default for that partition. That is how
-# /vendor ended up with ro.vendor.build.fingerprint=Redmi/uwu_songyuan/...
-# while /system had the stock value. A previous BuildDesc entry (whose value
-# does contain spaces) triggered exactly that, and the resulting cross-partition
-# mismatch made the device hang in init before surfaceflinger and adbd.
+# BuildFingerprint only fixes the global ro.build.fingerprint. It must NOT be
+# the sole source for the per-partition values: it applies to every partition
+# at once, which flattens the differences stock actually ships (system and
+# system_ext are the reference-board "missi" identity, product is "miproduct",
+# vendor/odm stay on the 16-era build since those images are still stock's).
+# Flattening them produces a combination that never existed on a certified
+# device, so each partition is pinned to its own stock value below.
 #
 # Do not add DeviceProduct either: gen_build_prop.py honours it but sysprop.mk
 # does not, which again splits ro.product.<part>.name between "songyuan" and
@@ -46,6 +47,25 @@ PRODUCT_COPY_FILES += \
 # ro.product.name_for_attestation (see configs/properties/odm.prop).
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
+
+# Stock's per-partition fingerprints, copied verbatim from its build.prop files.
+# sysprop.mk writes ro.<part>.build.fingerprint with "?=", so these land later
+# with "=" and win. Values must track stock exactly; the vendor/odm ones stay on
+# the 16-era string because those partitions still carry stock's images.
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.system.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.system_ext.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.product.build.fingerprint=Xiaomi/songyuan/miproduct:17/CP2A.260605.016/OS4.0.8.0.XGNCNXM:user/release-keys
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.build.fingerprint=Redmi/songyuan/songyuan:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
+
+PRODUCT_ODM_PROPERTIES += \
+    ro.odm.build.fingerprint=Redmi/songyuan/songyuan:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
 
 # Inherit from sm8650-common
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)
