@@ -90,4 +90,20 @@
   <project name="estkme-group/lpac" path="packages/apps/OpenEUICC/libs/lpac-jni/src/main/jni/lpac" remote="github" revision="50cdf15ab40942b00f8819a1c2ca19997f1a6d34" />
   <project name="DaveGamble/cJSON" path="packages/apps/OpenEUICC/libs/lpac-jni/src/main/jni/cjson/cjson" remote="github" revision="6d9f2443ab071f86e5d9b43025a40929ec41c46c" />
 
+  <!-- ========== ST eSE keymaster / weaver ========== -->
+  <!-- The lineage.xml snippet already carries this project, but only in the
+       qcom,kaanapali-vendor groups. Those are not in this manifest's group set
+       (default,platform-linux), so a plain `repo sync` would drop the tree and
+       the build would lose the weaver/keymint HALs. Adding it to `default`
+       keeps it checked out without redefining the project, which repo rejects
+       as a duplicate path.
+       songyuan's eSE is an ST54 running Thales applets, so these source
+       modules are the ones the device uses: vendor/xiaomi/songyuan no longer
+       provides the prebuilt weaver/keymint HALs, because those installed to odm
+       and collided with these on the same module name (Soong: "partition is
+       different"). The device tree enables them through
+       keymint_stm_vendor_board.mk and weaver_stm_vendor_board.mk, which set
+       TARGET_USES_ESE_ST_KEYMINT and TARGET_USES_ST_ESE_WEAVER for canoe. -->
+  <remove-project path="vendor/st/opensource/keymaster" optional="true" />
+  <project name="LineageOS/android_vendor_st_opensource_keymaster" path="vendor/st/opensource/keymaster" remote="github" revision="refs/heads/lineage-24.0" groups="default" />
 </manifest>
