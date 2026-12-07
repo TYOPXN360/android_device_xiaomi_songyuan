@@ -72,14 +72,27 @@ class EyeCareSettingsFragment :
         when (preference) {
             master -> {
                 val on = newValue as Boolean
+                // Turning the switch on must always produce a visible effect, so a
+                // slider parked at 0 falls back to the default strength instead of
+                // applying 0 (= off) and looking like a dead switch.
+                var percent = level.getValue()
+                if (on && percent <= 0) {
+                    percent = DEFAULT_PERCENT
+                    level.setValue(percent)
+                    prefs.edit().putInt(EyeCareController.KEY_LEVEL, percent).apply()
+                }
                 prefs.edit().putBoolean(EyeCareController.KEY_ENABLED, on).apply()
-                EyeCareController.setEyeCarePercent(if (on) level.getValue() else 0)
+                EyeCareController.setEyeCarePercent(if (on) percent else 0)
                 level.isEnabled = on
             }
             level -> {
                 val percent = newValue as Int
                 prefs.edit().putInt(EyeCareController.KEY_LEVEL, percent).apply()
-                if (master.isChecked) EyeCareController.setEyeCarePercent(percent)
+                // master.isChecked still describes the previous state here, so use
+                // the persisted flag to decide whether the level is live.
+                if (prefs.getBoolean(EyeCareController.KEY_ENABLED, false)) {
+                    EyeCareController.setEyeCarePercent(percent)
+                }
             }
             paper -> {
                 val value = newValue as String

@@ -119,15 +119,19 @@ object EyeCareController {
      * On boot nothing restores the HAL state, so the page replays whatever the
      * user picked last. Callers keep the values in SharedPreferences because
      * the HAL has no readable state (there is no getFeature in the AIDL).
+     *
+     * The master switch gates the level: replaying it unconditionally turned
+     * eye care on as soon as this page was opened, even with the switch off,
+     * so flipping the switch to on then changed nothing on screen (the effect
+     * was already at that level) and only switching off appeared to work.
      */
     fun restore(context: Context) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // KEY_LEVEL holds the slider percentage (0..100), not the raw 0..255.
-        setEyeCarePercent(prefs.getInt(KEY_LEVEL, 0))
+        val enabled = prefs.getBoolean(KEY_ENABLED, false)
+        setEyeCarePercent(if (enabled) prefs.getInt(KEY_LEVEL, 0) else 0)
         setPaperMode(prefs.getInt(KEY_PAPER, 0))
-        if (prefs.getBoolean(KEY_DC, false)) {
-            setDcDimming(true)
-        }
+        setDcDimming(prefs.getBoolean(KEY_DC, false))
     }
 
     const val PREFS = "eye_care"
