@@ -40,6 +40,12 @@ PRODUCT_SYSTEM_MANUFACTURER := Xiaomi
 PRODUCT_SYSTEM_MODEL := missi
 PRODUCT_SYSTEM_NAME := missi
 
+# 只有 /system 的这套 PRODUCT_<PART>_* 是 AOSP 支持的：build/soong/scripts/
+# gen_build_prop.py 里只有 `if args.partition == "system"` 分支会把
+# SystemBrand/SystemDevice/SystemManufacturer/SystemModel/SystemName 覆盖到
+# 生成的 build.prop 上。其余分区没有对应变量，写了也无效（实测 build.prop
+# 仍是全局值），所以其它分区的身份统一由 device.mk 的 DeviceProduct 控制。
+
 # ro.product.marketname lives in configs/properties/system.prop, not in
 # PRODUCT_SYSTEM_PROPERTIES: that variable is whitespace-separated, so a value
 # with spaces gets split into separate entries. Build.MODEL stays at the stock

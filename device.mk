@@ -41,12 +41,33 @@ PRODUCT_COPY_FILES += \
 # Flattening them produces a combination that never existed on a certified
 # device, so each partition is pinned to its own stock value below.
 #
-# Do not add DeviceProduct either: gen_build_prop.py honours it but sysprop.mk
-# does not, which again splits ro.product.<part>.name between "songyuan" and
-# "uwu_songyuan". Build.PRODUCT already reaches keymaster/Play Integrity as
-# ro.product.name_for_attestation (see configs/properties/odm.prop).
+# DeviceProduct replaces the build name (uwu_songyuan) with the device name that
+# stock reports. gen_build_prop.py feeds it into ro.product.<part>.name and into
+# ro.build.flavor / ro.build.description, and sysprop.mk uses the same shell
+# variable for the partitions it still generates, so both paths agree. /system
+# is unaffected: gen_build_prop.py overwrites DeviceProduct with SystemName
+# before writing, which is how the missi identity above survives.
+#
+# Every entry here must stay free of spaces - the list is executed as a shell
+# assignment, so one space silently drops all of them. DeviceProduct also feeds
+# BUILD_FINGERPRINT, but BuildFingerprint below overrides that, so the
+# fingerprint keeps its stock value.
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
+    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys \
+    DeviceProduct=songyuan \
+    BuildFlavor=missi-user
+
+# ro.build.description is the human-readable twin of the fingerprint. It is
+# composed from DeviceProduct *before* the override list is applied, so it still
+# carries the build name even with DeviceProduct set.
+#
+# It cannot be pinned from PRODUCT_*_PROPERTIES: those lists are whitespace
+# separated, so the value would be split into "ro.build.description=missi-user"
+# plus stray words (observed). It also cannot go through BuildDesc, which *is*
+# in the shell-assignment override list. So it lives in
+# configs/properties/system.prop (TARGET_SYSTEM_PROP), which is appended
+# verbatim; post_process_props.py then drops the generated "?=" line in favour
+# of ours, the same way the per-partition fingerprints are overridden.
 
 # Stock's per-partition fingerprints, copied verbatim from its build.prop files.
 # sysprop.mk writes ro.<part>.build.fingerprint with "?=", so these land later
@@ -62,7 +83,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.product.build.fingerprint=Xiaomi/songyuan/miproduct:17/CP2A.260605.016/OS4.0.8.0.XGNCNXM:user/release-keys
 
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.build.fingerprint=Redmi/songyuan/songyuan:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
+    ro.vendor.build.fingerprint=Xiaomi/mivendor/mivendor:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
 
 PRODUCT_ODM_PROPERTIES += \
     ro.odm.build.fingerprint=Redmi/songyuan/songyuan:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
