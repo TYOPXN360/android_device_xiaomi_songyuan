@@ -1,0 +1,13 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Stock's ro.build.description, verbatim. The value carries spaces, so it cannot
+# come from PRODUCT_*_PROPERTIES (whitespace separated) nor from BuildDesc (a
+# shell-assignment list); a prop file is written line by line instead.
+# gen_build_prop.py emits its own copy with "?=", and post_process_props.py
+# drops that line in favour of this plain assignment - the same mechanism that
+# pins the fingerprints. /system already carries the value; repeating it here
+# keeps product/etc/build.prop free of the build name as well.
+ro.build.description=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
