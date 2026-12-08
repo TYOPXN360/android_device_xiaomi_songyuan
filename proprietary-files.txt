@@ -1938,3 +1938,5 @@ vendor/lib64/libozoaudioutils.so
 vendor/lib64/libozocapability.so
 vendor/lib64/libozotensorflowlite_c.so
 vendor/etc/init/ozonotify-1.0-service.rc
+product/etc/mi_fonts_customization.xml
+product/fonts/MiSansVF.ttf

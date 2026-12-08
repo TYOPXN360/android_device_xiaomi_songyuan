@@ -2,7 +2,6 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-
 # 以下构建标识与 stock 的 /product/etc/build.prop 逐字一致。
 # stock 的 build.prop 加载顺序是 system -> system_ext -> vendor -> odm -> product，
 # 所以设备上全局 ro.build.* 取的是 **product** 分区的值（songyuan-user /
@@ -26,5 +25,48 @@ ro.build.description=songyuan-user 17 CP2A.260605.016 OS4.0.8.0.XGNCNXM release-
 # 同 sm8850-common/configs/properties/product.prop 的说明：ro.miui.audio.* 在
 # property_contexts 里没有映射，落到 default_prop，放在 odm/vendor 的
 # build.prop 里会被 vendor_init 上下文丢弃；放到 product 才生效。
+# 以下 ro.miui.* 与 stock 的 build.prop 逐字一致（分布：system_ext 12 / product 11 /
+# odm 10 / system 7 / vendor 1）。我们的 ROM 用 AOSP 的 system/product build.prop
+# 覆盖了这些分区，导致 41 条里只有 3 条生效；很多 stock 应用和系统组件会读这些
+# 开关来判断"是不是 MIUI"。放到 product（init 上下文）保证最后加载、覆盖生效。
+ro.miui.affinity.sfre=0-5
+ro.miui.affinity.sfui=0-5
+ro.miui.allow_app_playbackcapture=true
 ro.miui.audio.karaoke.suppot.lowlatency=true
+ro.miui.audio.policy.engine.odm=true
 ro.miui.audio.support.BleSpatializer=true
+ro.miui.block_device_path=/dev/block/bootdevice/by-name
+ro.miui.carrier.cota=true
+ro.miui.cust_erofs=1
+ro.miui.cust_img_path=/data/preinstall/cust.img
+ro.miui.enable_cloud_verify=true
+ro.miui.has_cust_partition=true
+ro.miui.has_gmscore=1
+ro.miui.has_security_keyboard=1
+ro.miui.minet.ftun=100
+ro.miui.notch=1
+ro.miui.pm.install.speedinstall=/data/apk-tmp
+ro.miui.preinstall_to_data=1
+ro.miui.remove_uri_80_flag=1
+ro.miui.restrict_imei=1
+ro.miui.shell_anim_enable_fcb=true
+ro.miui.support.aon.facev2=1
+ro.miui.support.aon.hand=1
+ro.miui.support.aon.qrcode=1
+ro.miui.support.aon.qrcodev2=1
+ro.miui.support.enable_lite_factory_reset=1
+ro.miui.support.gyroboost=true
+ro.miui.support.light.fov=1
+ro.miui.support.sensor.stuck_detect=true
+ro.miui.support_audiorecord_compress=true
+ro.miui.support_miui_ime_bottom=1
+ro.miui.support_submix_multichannel=true
+ro.miui.ui.font.animation=disable
+ro.miui.ui.font.mi_font_path=/system/fonts/MiSansVF.ttf
+ro.miui.ui.font.mi_fonts_customization_xml=/product/etc/mi_fonts_customization.xml
+ro.miui.ui.font.theme_apply=true
+ro.miui.ui.font.version=3
+ro.miui.ui.fonttype=mipro
+ro.miui.ui.version.code=816
+ro.miui.ui.version.name=V816
+ro.miui.vicegwsd=true
