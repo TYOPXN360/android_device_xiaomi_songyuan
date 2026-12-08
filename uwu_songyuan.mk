@@ -56,3 +56,29 @@ PRODUCT_SYSTEM_NAME := missi
 # rules after all inherited products have been evaluated.
 PRODUCT_PACKAGES := $(filter-out android.hardware.nfc2-service.nxp android.hardware.nqnfc-service.nxp nqnfcinfo nfc2-service-nxp.xml,$(PRODUCT_PACKAGES))
 PRODUCT_COPY_FILES := $(filter-out vendor/xiaomi/sm8850-common/proprietary/odm/etc/init/nfc2-service-nxp.rc:odm/etc/init/nfc2-service-nxp.rc,$(PRODUCT_COPY_FILES))
+
+# 本 flavour 带 GMS；开关由设备树显式打开。
+WITH_GMS := true
+
+# GMS 变种选择，仅在构建启用 GMS 时生效：
+#   pico = 最精简：Play 商店/GMS 核心/Chrome，使用轻量 VelvetGo；
+#          不含 Gmail、Files、Calendar、Photos、Gemini。
+#   mini = 中等：pico + Gmail、Files、Calendar、完整 Velvet、壁纸 AI；
+#          默认不含 Photos、Gemini、live 壁纸、ARCore。
+#   full = 完整：mini + Photos、Gemini、Pixel AI、SafetyHub、无障碍、
+#          TensorFlow 等；默认带 live 壁纸和 ARCore。
+# 注：三者核心 GMS（Play 服务/商店/GSF）相同，只是附带应用不同。
+# 必须在 WITH_GMS 赋值之后判断：同一 makefile 里的 ifeq 是立即求值。
+GMS_VARIANT := full
+
+ifeq ($(WITH_GMS),true)
+ifeq ($(GMS_VARIANT),pico)
+$(call inherit-product, vendor/gms/gms_pico.mk)
+else ifeq ($(GMS_VARIANT),mini)
+$(call inherit-product, vendor/gms/gms_mini.mk)
+else ifeq ($(GMS_VARIANT),full)
+$(call inherit-product, vendor/gms/gms_full.mk)
+else
+$(error GMS_VARIANT 必须是 pico、mini 或 full，当前为 "$(GMS_VARIANT)")
+endif
+endif
