@@ -104,3 +104,10 @@ include vendor/xiaomi/songyuan/BoardConfigVendor.mk
 ifneq ($(wildcard vendor/xiaomi/songyuan-miuicamera/BoardConfigVendor.mk),)
 include device/xiaomi/songyuan-miuicamera/BoardConfig.mk
 endif
+
+# gen_build_prop.py 会自己生成 ro.build.user/host/date/date.utc/version.incremental
+# 等全局值，而我们要用 stock 的值覆盖它们，于是同一个 build.prop 里会出现两条
+# 赋值（post_process_props.py 默认报 "found duplicate sysprop assignments"）。
+# 打开 AOSP 自带的兼容开关后传 --allow-dup，重复赋值保留，init 加载时后一条生效
+# （我们的 prop 文件追加在生成内容之后，所以最终是 stock 值）。
+BUILD_BROKEN_DUP_SYSPROP := true

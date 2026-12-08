@@ -20,15 +20,14 @@ ro.build.date.utc=1794538290
 ro.build.user=builder
 ro.build.host=pangu-build-component-system-865409-581w9-qljxf-wvvmc
 ro.build.flavor=miproduct_songyuan-user
-ro.build.characteristics=nosdcard
 ro.build.description=songyuan-user 17 CP2A.260605.016 OS4.0.8.0.XGNCNXM release-keys
 # 同 sm8850-common/configs/properties/product.prop 的说明：ro.miui.audio.* 在
 # property_contexts 里没有映射，落到 default_prop，放在 odm/vendor 的
 # build.prop 里会被 vendor_init 上下文丢弃；放到 product 才生效。
-# 以下 ro.miui.* 与 stock 的 build.prop 逐字一致（分布：system_ext 12 / product 11 /
-# odm 10 / system 7 / vendor 1）。我们的 ROM 用 AOSP 的 system/product build.prop
-# 覆盖了这些分区，导致 41 条里只有 3 条生效；很多 stock 应用和系统组件会读这些
-# 开关来判断"是不是 MIUI"。放到 product（init 上下文）保证最后加载、覆盖生效。
+
+# 以下 ro.miui.* 与 stock 的 build.prop 逐字一致（system_ext 12 / product 11 /
+# odm 10 / system 7 / vendor 1）。这些值在本机是惰性字符串：设备上没有消费
+# 它们的 MIUI 组件；保留是为了让读取这些开关的 stock 组件看到 stock 的环境。
 ro.miui.affinity.sfre=0-5
 ro.miui.affinity.sfui=0-5
 ro.miui.allow_app_playbackcapture=true

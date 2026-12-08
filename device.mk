@@ -300,3 +300,8 @@ PRODUCT_COPY_FILES += \
 
 # Thales ST54L StrongBox: keep RKP-only provisioning for strongbox, as stock does.
 PRODUCT_PRODUCT_PROPERTIES += remote_provisioning.strongbox.rkp_only=true
+
+# stock 的 ro.build.characteristics=nosdcard（AOSP 默认是 "default"）。
+# 该属性由 gen_build_prop.py 用 AAPTCharacteristics（源自 PRODUCT_CHARACTERISTICS）
+# 生成，手写进 product.prop 会与生成值重复导致构建失败，所以用变量设置。
+PRODUCT_CHARACTERISTICS := nosdcard
