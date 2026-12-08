@@ -71,14 +71,19 @@ WITH_GMS := true
 # 必须在 WITH_GMS 赋值之后判断：同一 makefile 里的 ifeq 是立即求值。
 GMS_VARIANT := full
 
+# vendor/gms 只由 GMS 相关的 local manifest 提供，不带 GMS 的同步里没有这个目录。
+# 所以按文件是否存在决定是否 inherit：目录不存在就跳过（lunch 不能因此失败）；
+# 目录存在但对应变种文件缺失，才说明 GMS_VARIANT 写错了，此时仍然报错。
+GMS_MAKEFILE := vendor/gms/gms_$(GMS_VARIANT).mk
+
 ifeq ($(WITH_GMS),true)
-ifeq ($(GMS_VARIANT),pico)
-$(call inherit-product, vendor/gms/gms_pico.mk)
-else ifeq ($(GMS_VARIANT),mini)
-$(call inherit-product, vendor/gms/gms_mini.mk)
-else ifeq ($(GMS_VARIANT),full)
-$(call inherit-product, vendor/gms/gms_full.mk)
-else
-$(error GMS_VARIANT 必须是 pico、mini 或 full，当前为 "$(GMS_VARIANT)")
-endif
+  ifeq ($(wildcard $(GMS_MAKEFILE)),)
+    ifeq ($(wildcard vendor/gms),)
+      $(warning vendor/gms 不存在，跳过 GMS 变种 "$(GMS_VARIANT)")
+    else
+      $(error GMS_VARIANT 必须是 pico、mini 或 full，当前为 "$(GMS_VARIANT)")
+    endif
+  else
+    $(call inherit-product, $(GMS_MAKEFILE))
+  endif
 endif
