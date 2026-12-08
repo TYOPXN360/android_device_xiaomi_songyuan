@@ -11,3 +11,8 @@
 # pins the fingerprints. /system already carries the value; repeating it here
 # keeps product/etc/build.prop free of the build name as well.
 ro.build.description=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
+# 同 sm8850-common/configs/properties/product.prop 的说明：ro.miui.audio.* 在
+# property_contexts 里没有映射，落到 default_prop，放在 odm/vendor 的
+# build.prop 里会被 vendor_init 上下文丢弃；放到 product 才生效。
+ro.miui.audio.karaoke.suppot.lowlatency=true
+ro.miui.audio.support.BleSpatializer=true

@@ -54,7 +54,6 @@ ro.audio.monitorRotation=true
 ro.audio.spatializer_enabled=true
 ro.audio.stereo_spatialization_enabled=true
 ro.audio.usecase_validator_enabled=true
-ro.miui.audio.support.BleSpatializer=true
 ro.vendor.audio.activity.monitor=true
 ro.vendor.audio.dolby.dax.support=true
 ro.vendor.audio.dolby.dax.version=DAX3_3.14.0.0_r1

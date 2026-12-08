@@ -71,7 +71,6 @@ persist.vendor.audio.speaker.threshold=120
 persist.vendor.audio.special.video.wnd_ns.type=4,C,0,1,1,2
 persist.vendor.audio.spf_restart=true
 persist.vendor.audio.supereffect.enable=true
-ro.miui.audio.karaoke.suppot.lowlatency=true
 ro.odm.mm.vibrator.audio_haptic_support=true
 ro.vendor.audio.algorithm.support=Mi
 ro.vendor.audio.bose.effect.enable=true
