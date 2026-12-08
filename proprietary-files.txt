@@ -32,6 +32,8 @@ odm/etc/audio/mis_spk.bin
 odm/etc/audio/misound_karaoke_res.bin
 odm/etc/audio/misound_karaokemix_res.bin
 odm/etc/audio/misoundsa_spk_config.bin
+odm/etc/audio/trackefx_config.xml
+odm/etc/audio_game_effect_items.xml
 odm/etc/init/android.hardware.security.keymint-service.strongbox-thales.rc
 odm/etc/init/android.hardware.weaver-service.thales.rc
 odm/etc/permissions/android.hardware.nfc.ese.xml
