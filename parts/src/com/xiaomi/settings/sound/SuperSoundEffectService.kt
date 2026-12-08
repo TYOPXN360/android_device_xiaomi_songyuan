@@ -1,0 +1,118 @@
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.xiaomi.settings.sound
+
+import android.app.Service
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
+import android.content.Context
+import android.content.Intent
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.IBinder
+import android.os.UserHandle
+import android.util.Log
+
+/**
+ * 常驻持有 MiSound 超级音效的 AudioEffect 实例，并按前台应用分场景切换模式。
+ *
+ * AudioEffect 一旦 release，audioserver 就会把 MiSound 模块 DeInit，效果消失，
+ * 所以必须有组件一直活着。XiaomiParts 是 persistent 应用，进程常驻，
+ * START_STICKY service 足够，不需要前台通知。
+ */
+class SuperSoundEffectService : Service() {
+
+    private var worker: HandlerThread? = null
+    private var handler: Handler? = null
+    private var usageStats: UsageStatsManager? = null
+
+    private val poller = object : Runnable {
+        override fun run() {
+            try {
+                pollScene()
+            } catch (t: Throwable) {
+                Log.e(TAG, "pollScene failed", t)
+            }
+            handler?.postDelayed(this, POLL_INTERVAL_MS)
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        usageStats = getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+        worker = HandlerThread("super-sound-scene").also { it.start() }
+        handler = Handler(worker!!.looper)
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Log.i(TAG, "onStartCommand, enabled=${SuperSoundEffectController.isEnabled(this)}")
+        SuperSoundEffectController.apply(this)
+        handler?.removeCallbacks(poller)
+        handler?.postDelayed(poller, POLL_INTERVAL_MS)
+        return START_STICKY
+    }
+
+    override fun onDestroy() {
+        Log.i(TAG, "onDestroy")
+        handler?.removeCallbacksAndMessages(null)
+        worker?.quitSafely()
+        worker = null
+        handler = null
+        SuperSoundEffectController.release()
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun pollScene() {
+        if (!SuperSoundEffectController.isEnabled(this)) {
+            return
+        }
+        if (!SuperSoundEffectController.isSceneEnabled(this)) {
+            return
+        }
+        val foreground = currentForegroundPackage()
+        val profile = SuperSoundEffectController.effectiveProfile(this, foreground)
+        SuperSoundEffectController.applyProfile(this, profile)
+    }
+
+    private fun currentForegroundPackage(): String? {
+        val stats = usageStats ?: return null
+        val now = System.currentTimeMillis()
+        val events = stats.queryEvents(now - EVENT_WINDOW_MS, now) ?: return null
+        var pkg: String? = null
+        var latest = 0L
+        val event = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            if (event.eventType != UsageEvents.Event.MOVE_TO_FOREGROUND) {
+                continue
+            }
+            if (event.timeStamp >= latest) {
+                latest = event.timeStamp
+                pkg = event.packageName
+            }
+        }
+        return pkg
+    }
+
+    companion object {
+        private const val TAG = "SuperSoundEffectSvc"
+        private const val POLL_INTERVAL_MS = 5_000L
+        private const val EVENT_WINDOW_MS = 20_000L
+
+        fun start(context: Context) {
+            context.startServiceAsUser(
+                Intent(context, SuperSoundEffectService::class.java),
+                UserHandle.CURRENT,
+            )
+        }
+
+        fun stop(context: Context) {
+            context.stopService(Intent(context, SuperSoundEffectService::class.java))
+        }
+    }
+}

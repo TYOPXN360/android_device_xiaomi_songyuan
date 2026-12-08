@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/super_sound_effect_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="super_sound_enable"
+        android:title="@string/super_sound_effect_title"
+        android:summary="@string/super_sound_effect_entry_summary" />
+
+    <ListPreference
+        android:key="super_sound_profile"
+        android:title="@string/super_sound_effect_profile_title"
+        android:entries="@array/super_sound_effect_profiles"
+        android:entryValues="@array/super_sound_effect_profile_values"
+        android:dependency="super_sound_enable" />
+
+    <SwitchPreferenceCompat
+        android:key="super_sound_scene_enable"
+        android:title="@string/super_sound_effect_scene_title"
+        android:summary="@string/super_sound_effect_scene_summary"
+        android:dependency="super_sound_enable" />
+
+</PreferenceScreen>
