@@ -93,9 +93,25 @@ object EyeCareController {
 
     // --- classic eye care -------------------------------------------------
 
+    /**
+     * cookie 必须带 globalEffect 位，否则 HAL 会直接把 level 丢掉。
+     *
+     * 反汇编 odm/lib64/hw/displayfeature.default.so 的
+     * DisplayEffectBase::HandleEyeCare(int level, int cookie) 可见：
+     *
+     *     ldr  w2, [x19, #0x2b04]      ; mEyecGlobalEffect，来自 cookie
+     *     cmp  w2, #0x0
+     *     csel w21, wzr, w21, eq       ; == 0 时把 level 强制成 0
+     *
+     * 也就是说 cookie == 0 时无论 level 传多少都会被清成 0（关闭），这正是
+     * 之前「滑杆和总开关都没有效果、只有纸质护眼有效」的原因。cookie 的布局
+     * 与日志串 "mEyecGlobalEffect %d, mEyecType %d" 对应，低 16 位是 globalEffect。
+     */
+    private const val COOKIE_GLOBAL_EFFECT = 0x1
+
     /** @param level 0..255, 0 turns the effect off. */
     fun setEyeCareLevel(level: Int): Result =
-        setFeature(FEATURE_EYE_CARE, level.coerceIn(0, 255))
+        setFeature(FEATURE_EYE_CARE, level.coerceIn(0, 255), COOKIE_GLOBAL_EFFECT)
 
     /**
      * @param percent 0..100 as shown by the slider; 0 turns the effect off.
