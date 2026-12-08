@@ -24,9 +24,13 @@ PRODUCT_COPY_FILES += \
 # (Redmi/uwu_songyuan/songyuan:...eng.tyopxn) Google Play treats the device as
 # uncertified.
 #
-# Stock has no literal ro.build.fingerprint in its build.prop files - init
-# derives it from ro.product.* (odm first) plus ro.build.version.*, which
-# yields exactly the value below. BuildFingerprint must stay free of spaces:
+# Stock keeps the global build identity in /product/etc/build.prop (loaded
+# last by init): ro.build.user=builder, ro.build.host=pangu-...,
+# ro.build.version.incremental=OS4.0.8.0.XGNCNXM, and the matching
+# ro.build.description/flavor. The global fingerprint therefore uses that
+# product-side incremental (OS4.0.8.0.XGNCNXM), not the /system one
+# (17OS4.0...QCPECN.S) - /system only carries ro.system.build.fingerprint.
+# BuildFingerprint must stay free of spaces:
 # the legacy sysprop.mk rule emits /vendor/build.prop as a plain shell
 # assignment, so a space in the value breaks the assignment, every override
 # silently falls back to the default for that partition, and the resulting
@@ -53,9 +57,9 @@ PRODUCT_COPY_FILES += \
 # BUILD_FINGERPRINT, but BuildFingerprint below overrides that, so the
 # fingerprint keeps its stock value.
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys \
+    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/OS4.0.8.0.XGNCNXM:user/release-keys \
     DeviceProduct=songyuan \
-    BuildFlavor=missi-user
+    BuildFlavor=miproduct_songyuan-user
 
 # ro.build.description is the human-readable twin of the fingerprint. It is
 # composed from DeviceProduct *before* the override list is applied, so it still
