@@ -73,7 +73,11 @@
     <string name="scene_sound_title">音效分场景</string>
     <string name="scene_sound_summary">按 stock 的 trackefx 名单自动切换 MiSound 档位</string>
     <string name="scene_sound_enable">启用分场景切换</string>
-    <string name="super_sound_settings_title">超级音效</string>
     <string name="super_sound_settings_summary">低音增强 / 3D 环绕 / 清澈人声（MiSound）</string>
+    <string name="super_sound_settings_title">超级音效</string>
+    <string name="super_sound_open_title">MiSound 超级音效</string>
+    <string name="super_sound_open_summary">低音增强 / 3D 环绕 / 清澈人声</string>
+    <string name="super_sound_scene_title">音效分场景</string>
+    <string name="super_sound_scene_summary">游戏、视频、导航自动切换档位</string>
 </resources>
 
