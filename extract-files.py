@@ -190,7 +190,10 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/libAncHumanPreviewBokeh.so',
         'odm/lib64/libarcsoft_beautyshot.so',
         'odm/lib64/libwa_widelens_undistort.so',
-        'vendor/lib64/libMiPhotoFilter.so'
+        'vendor/lib64/libMiPhotoFilter.so',
+        # 4.0.9.0 起这个 wrapper 也引用了带 LIBNATIVEWINDOW 版本的
+        # AHardwareBuffer_release/unlock，check_elf_file 会报 Unresolved symbol。
+        'odm/lib64/libpendant_wrapper.so'
     ): blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_describe')
