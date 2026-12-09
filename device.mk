@@ -26,9 +26,9 @@ PRODUCT_COPY_FILES += \
 #
 # Stock keeps the global build identity in /product/etc/build.prop (loaded
 # last by init): ro.build.user=builder, ro.build.host=pangu-...,
-# ro.build.version.incremental=OS4.0.8.0.XGNCNXM, and the matching
+# ro.build.version.incremental=OS4.0.9.0.XGNCNXM, and the matching
 # ro.build.description/flavor. The global fingerprint therefore uses that
-# product-side incremental (OS4.0.8.0.XGNCNXM), not the /system one
+# product-side incremental (OS4.0.9.0.XGNCNXM), not the /system one
 # (17OS4.0...QCPECN.S) - /system only carries ro.system.build.fingerprint.
 # BuildFingerprint must stay free of spaces:
 # the legacy sysprop.mk rule emits /vendor/build.prop as a plain shell
@@ -57,7 +57,7 @@ PRODUCT_COPY_FILES += \
 # BUILD_FINGERPRINT, but BuildFingerprint below overrides that, so the
 # fingerprint keeps its stock value.
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/OS4.0.8.0.XGNCNXM:user/release-keys \
+    BuildFingerprint=Redmi/songyuan/songyuan:17/CP2A.260605.016/OS4.0.9.0.XGNCNXM:user/release-keys \
     DeviceProduct=songyuan \
     BuildFlavor=miproduct_songyuan-user
 
@@ -78,19 +78,19 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 # with "=" and win. Values must track stock exactly; the vendor/odm ones stay on
 # the 16-era string because those partitions still carry stock's images.
 PRODUCT_SYSTEM_PROPERTIES += \
-    ro.system.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
+    ro.system.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261120.205007424.QCPECN.S:user/release-keys
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    ro.system_ext.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261113.104509931.QCPECN.S:user/release-keys
+    ro.system_ext.build.fingerprint=Xiaomi/missi/missi:17/CP2A.260605.016/17OS4.0.261120.205007424.QCPECN.S:user/release-keys
 
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.product.build.fingerprint=Xiaomi/songyuan/miproduct:17/CP2A.260605.016/OS4.0.8.0.XGNCNXM:user/release-keys
+    ro.product.build.fingerprint=Xiaomi/songyuan/miproduct:17/CP2A.260605.016/OS4.0.9.0.XGNCNXM:user/release-keys
 
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.build.fingerprint=Xiaomi/mivendor/mivendor:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
+    ro.vendor.build.fingerprint=Xiaomi/mivendor/mivendor:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.9.0.XGNCN:user/release-keys
 
 PRODUCT_ODM_PROPERTIES += \
-    ro.odm.build.fingerprint=Redmi/songyuan/songyuan:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.8.0.XGNCN:user/release-keys
+    ro.odm.build.fingerprint=Redmi/songyuan/songyuan:16/BQ2A.260225.001-BP2A.250705.008/OS4.0.9.0.XGNCN:user/release-keys
 
 # Inherit from sm8650-common
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)

@@ -23,4 +23,4 @@ ro.product.marketname=REDMI K100 Pro Max
 # gen_build_prop.py emits its own copy with "?=", and post_process_props.py
 # drops that line in favour of this plain assignment, so the effective value
 # matches stock instead of carrying the build name.
-ro.build.description=missi-user 17 CP2A.260605.016 17OS4.0.261113.104509931.QCPECN.S release-keys
+ro.build.description=missi-user 17 CP2A.260605.016 17OS4.0.261120.205007424.QCPECN.S release-keys
