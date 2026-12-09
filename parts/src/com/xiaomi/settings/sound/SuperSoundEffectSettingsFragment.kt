@@ -44,6 +44,9 @@ class SuperSoundEffectSettingsFragment :
         for (i in 0 until 10) {
             val seek = findPreference<SeekBarPreference>("eq_band_$i") ?: continue
             seek.title = bandTitles.getOrNull(i) ?: "EQ $i"
+            seek.min = -100
+            seek.max = 100
+            seek.showSeekBarValue = true
             seek.value = bands[i].toInt()
             seek.onPreferenceChangeListener = this
         }
