@@ -120,6 +120,9 @@ object SuperSoundEffectController {
         return profileForScene(scene)
     }
 
+    /** 当前进程是否真正持有一个可控的效果实例（给服务做冲突自愈判断）。 */
+    fun isEffectReady(): Boolean = effect?.hasControl() == true
+
     @Synchronized
     fun apply(context: Context) {
         val enabled = isEnabled(context)

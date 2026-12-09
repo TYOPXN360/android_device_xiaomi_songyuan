@@ -5,6 +5,7 @@
 
 package com.xiaomi.settings.sound
 
+import android.app.ActivityManager
 import android.app.Service
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -32,12 +33,40 @@ class SuperSoundEffectService : Service() {
     private val poller = object : Runnable {
         override fun run() {
             try {
+                healEffectOwnership()
                 pollScene()
             } catch (t: Throwable) {
                 Log.e(TAG, "pollScene failed", t)
             }
             handler?.postDelayed(this, POLL_INTERVAL_MS)
         }
+    }
+
+    /**
+     * MiSound 的 headset/超级音效页面会创建同一个 session 0 的 MiSound effect；
+     * 它活着时我们创建不出实例（日志 "no effect instance, cannot apply"）。
+     * MiSound 不在前台时，结束它的缓存进程把效果抢回来；它在前台就等它退出。
+     */
+    private fun healEffectOwnership() {
+        if (!SuperSoundEffectController.isEnabled(this)) {
+            return
+        }
+        if (SuperSoundEffectController.isEffectReady()) {
+            return
+        }
+        val foreground = currentForegroundPackage()
+        if (foreground == MISOUND_PACKAGE) {
+            Log.i(TAG, "MiSound is foreground, wait before taking effect back")
+            return
+        }
+        Log.i(TAG, "effect not ready (fg=$foreground), killing $MISOUND_PACKAGE to release it")
+        try {
+            getSystemService(ActivityManager::class.java)
+                ?.killBackgroundProcesses(MISOUND_PACKAGE)
+        } catch (t: Throwable) {
+            Log.w(TAG, "killBackgroundProcesses failed", t)
+        }
+        SuperSoundEffectController.apply(applicationContext)
     }
 
     override fun onCreate() {
@@ -122,6 +151,7 @@ class SuperSoundEffectService : Service() {
     companion object {
         private const val TAG = "SuperSoundEffectSvc"
         private const val POLL_INTERVAL_MS = 5_000L
+        private const val MISOUND_PACKAGE = "com.miui.misound"
         private const val EVENT_WINDOW_MS = 20_000L
 
         const val ACTION_APPLY = "com.xiaomi.settings.sound.action.APPLY"
