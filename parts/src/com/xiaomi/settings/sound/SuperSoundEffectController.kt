@@ -118,12 +118,18 @@ object SuperSoundEffectController {
             Log.e(TAG, "no effect instance, cannot apply")
             return
         }
-        fx.setEnabled(true)
-        setInt(fx, PARAM_ENABLE, 1)
-        val profile = getProfile(context)
-        setInt(fx, PARAM_PROFILE, profile)
-        appliedProfile = profile
-        Log.i(TAG, "applied profile=$profile")
+        try {
+            fx.setEnabled(true)
+            setInt(fx, PARAM_ENABLE, 1)
+            val profile = getProfile(context)
+            setInt(fx, PARAM_PROFILE, profile)
+            appliedProfile = profile
+            Log.i(TAG, "applied profile=$profile")
+        } catch (t: Throwable) {
+            // 这是 persistent 进程里的调用，任何异常都不能向上抛，否则服务会被
+            // ActivityManager 无限重启。
+            Log.e(TAG, "apply failed", t)
+        }
     }
 
     /** 场景切换时只改模式，不动开关。 */
@@ -133,10 +139,14 @@ object SuperSoundEffectController {
             return
         }
         val fx = ensureEffect() ?: return
-        setInt(fx, PARAM_ENABLE, 1)
-        setInt(fx, PARAM_PROFILE, profile)
-        appliedProfile = profile
-        Log.i(TAG, "scene applied profile=$profile")
+        try {
+            setInt(fx, PARAM_ENABLE, 1)
+            setInt(fx, PARAM_PROFILE, profile)
+            appliedProfile = profile
+            Log.i(TAG, "scene applied profile=$profile")
+        } catch (t: Throwable) {
+            Log.e(TAG, "applyProfile failed", t)
+        }
     }
 
     @Synchronized

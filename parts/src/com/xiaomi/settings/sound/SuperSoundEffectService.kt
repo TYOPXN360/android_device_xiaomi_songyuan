@@ -42,7 +42,17 @@ class SuperSoundEffectService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        usageStats = getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+        // 不要用 `as`：取不到服务（例如 SELinux 拒绝 binder find）时平台返回 null，
+        // 强转会抛 NPE；本服务是 persistent，一旦崩溃会被无限重启。
+        usageStats = try {
+            getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
+        } catch (t: Throwable) {
+            Log.e(TAG, "UsageStatsManager unavailable", t)
+            null
+        }
+        if (usageStats == null) {
+            Log.e(TAG, "UsageStatsManager unavailable; scene switching disabled")
+        }
         worker = HandlerThread("super-sound-scene").also { it.start() }
         handler = Handler(worker!!.looper)
     }
