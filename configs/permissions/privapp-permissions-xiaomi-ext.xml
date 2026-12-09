@@ -7,12 +7,4 @@
              不在白名单里 system_server 会在 onSystemReady 抛异常导致开机循环。 -->
         <permission name="android.permission.PACKAGE_USAGE_STATS"/>
     </privapp-permissions>
-
-    <!-- SongyuanMusicLight -->
-    <privapp-permissions package="com.xiaomi.songyuan.musiclight">
-        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
-        <!-- 分场景音效需要读取前台应用（UsageStats）。signature|privileged，
-             不在白名单里 system_server 会在 onSystemReady 抛异常导致开机循环。 -->
-        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
-    </privapp-permissions>
 </permissions>

@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.xiaomi.settings.display.DisplayEnhanceController
+import com.xiaomi.settings.rearlight.musiclight.MusicLight
 import com.xiaomi.settings.sound.SceneSoundService
 import com.xiaomi.settings.touch.TouchReportRateService
 
@@ -33,6 +34,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
     private fun onLockedBootCompleted(context: Context) {
         // Touch
         TouchReportRateService.startService(context)
+        // Rear LED music light: settings are in Global, service runs in-process.
+        MusicLight.apply(context)
     }
 
     companion object {

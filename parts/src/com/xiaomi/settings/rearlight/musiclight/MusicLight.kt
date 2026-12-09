@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package com.xiaomi.songyuan.musiclight
+package com.xiaomi.settings.rearlight.musiclight
 
 import android.content.Context
 import android.content.Intent

@@ -147,6 +147,10 @@
                 android:value="-7" />
         </activity>
 
+
+        <service
+            android:name=".rearlight.musiclight.MusicLightService"
+            android:exported="false" />
 </application>
 </manifest>
 
