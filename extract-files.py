@@ -50,8 +50,12 @@ def blob_fixup_gme_ois_read(
 ):
     with open(file_path, 'rb+') as f:
         content = f.read()
-        target_bytes = b'\x5a\x78\x61\x0e\x7a\x02\x80\x3d\x03\x0c\x40\xfd'
-        patched_bytes = b'\x5a\x78\x61\x0e\x7a\x02\x80\x3d\x03\x08\x40\xfd'
+        # ldr d3, [x0, #0x18] -> ldr d3, [x0, #0x10]，即把 OIS 读取的
+        # 结构体偏移从 0x18 改成 0x10。前一条 fcvtl 和本条之间会被编译器
+        # 插入两条 movk（构造常量），所以不能用连续的 12 字节做 pattern；
+        # `str q26,[x19]` + 本指令这 8 字节在 4.0.8/4.0.9 的 lib 里唯一。
+        target_bytes = b'\x7a\x02\x80\x3d\x03\x0c\x40\xfd'
+        patched_bytes = b'\x7a\x02\x80\x3d\x03\x08\x40\xfd'
         if target_bytes in content:
             content = content.replace(target_bytes, patched_bytes)
             f.seek(0)
@@ -69,7 +73,7 @@ def blob_fixup_miface_weak_nonsecure(
     patches = [
         (0x4C100, b'\x5a\x65\x41\x39', b'\xfa\x03\x1f\x2a'),  # mov w26, wzr
         (0x4C818, b'\x33\x65\x41\x39', b'\xf3\x03\x1f\x2a'),  # mov w19, wzr
-        (0x75F44, b'\xea\x13\x40\x39', b'\x2a\x00\x80\x52'),  # mov w10, #1
+        (0x75EF4, b'\xea\x13\x40\x39', b'\x2a\x00\x80\x52'),  # mov w10, #1
     ]
     with open(file_path, 'rb+') as f:
         content = bytearray(f.read())
@@ -281,7 +285,7 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2-v36.so'
         ),
     (
-       'vendor/lib64/camera/components/com.qti.node.gme.so',
+       'odm/lib64/camera/components/com.qti.node.gme.so',
     ): blob_fixup()
         .call(blob_fixup_gme_ois_read),
     'odm/lib64/libmiface.so': blob_fixup()

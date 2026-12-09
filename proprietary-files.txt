@@ -1014,7 +1014,7 @@ odm/lib64/camera/components/com.qti.node.fcv.so|e348c52b1aa0cad26733fd8d1ce471a8
 odm/lib64/camera/components/com.qti.node.fd.so|1af12e4c9df48d5de26780c60e245e157722f347|cc796abcaf34d094864e3a91881338f8bdbde2dc
 odm/lib64/camera/components/com.qti.node.formatconversion.so|82868a5d7212baaba68d7af925e267b765ee81a7
 odm/lib64/camera/components/com.qti.node.frc.so|e4560575ca7026b6bc1182b21bb769798058b804
-odm/lib64/camera/components/com.qti.node.gme.so|277eec5f51c3523b976b8d618075353ac0ae039f
+odm/lib64/camera/components/com.qti.node.gme.so|277eec5f51c3523b976b8d618075353ac0ae039f|95bf215436a85f99e3a31baa4f41efda127c28e9
 odm/lib64/camera/components/com.qti.node.gpu.so|c78934bdaf3c3e7eee9a9d83d513bbe2bb6c6b90
 odm/lib64/camera/components/com.qti.node.gyrornn.so|9564340982b489ca6fd91ba692cadc044cd5cdc0
 odm/lib64/camera/components/com.qti.node.hdl.so|a3da1f40fb19ad192e215a6585952220844d4a3e
@@ -1814,7 +1814,7 @@ odm/lib64/libteecli.so|b4a1afdbccc17c4008dcab6285b29797ed452d57
 odm/bin/hw/mifaced|7fe1d25cd9a8126d30484cdacfb2e3bcbf4ef8a1
 odm/etc/vintf/manifest/android.hardware.biometrics.face-v4.xml|dc4bcd9a4ebaf340eb56322a65d354cb9bd49d43
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.aon.auth.xml|63853894eb5974382cafb969762a32f7a3a2709f
-odm/lib64/libmiface.so|60011b2b44660234545ba9701d33f8214f19c1f6|60011b2b44660234545ba9701d33f8214f19c1f6
+odm/lib64/libmiface.so|60011b2b44660234545ba9701d33f8214f19c1f6|7709efcc58c0031463975c986c3f28734552354f
 odm/mitee/ta/655a4b46-cd77-11ea-aafbf382a6988e7b.ta|8a8ee77834a964f57e58c6343c6ab7132f849f68
 odm/mitee/ta/66147267-5b44-4aa3-bd734138c7fab03a.ta|6772c67203edd7ab8dfb93798efde01257f9b95c
 odm/mitee/ta/a13339be-7082-4d2d-bf83a53e4687a635.ta|9581b85b377cbfc7eda1ffc0f2bf9fed1696c74a
@@ -1920,7 +1920,7 @@ vendor/etc/external_camera_config.xml|bbca8d626e3aadf306aedac6da0062d4fd93276d
 product/data-app/XMRemoteController/XMRemoteController.apk:product/app/XMRemoteController/XMRemoteController.apk;PRESIGNED;SKIPAPKCHECKS|081a0f25718f5a773f32f81f63b36db6a5f4a505|081a0f25718f5a773f32f81f63b36db6a5f4a505
 
 # MiSound (Xiaomi audio effects UI, stock-signed) and the two blobs it needs
-product/app/MiSound/MiSound.apk;PRESIGNED|8ced61e029267dfb24fbff034aa08ae25448d25b|a252195ca2b4e0dbd23832e2a95ae05d7da3e891
+product/app/MiSound/MiSound.apk;PRESIGNED|8ced61e029267dfb24fbff034aa08ae25448d25b|b1cabd59e6c389529a3d24312f5cb7415be2fb0a
 vendor/lib64/libmisoundsa_pad.so|1be319ddd63965626da296431ac179b0cf308667
 odm/lib64/libhta_hexagon_runtime_qnn.so;DISABLE_CHECKELF|03f9fae638b662a17275536235d08080ebf0beaf
 

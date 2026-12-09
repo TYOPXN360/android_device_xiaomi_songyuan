@@ -31,3 +31,7 @@
 # Changing it invalidates out/soong/build_number.txt, which Soong rewrites on
 # the next build.
 export BUILD_NUMBER=17OS4.0.261120.205007424.QCPECN.S
+
+# Some ROM builds do not pick this up from the product makefile environment;
+# export it here so the kernel headers tarball is always found.
+export TARGET_PREBUILT_KERNEL_HEADERS=device/xiaomi/songyuan-kernel/kernel-headers.tar.gz
