@@ -3,11 +3,6 @@
     <!-- XiaomiParts -->
     <privapp-permissions package="com.xiaomi.settings">
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
-        <!-- 超级音效的分场景切换需要读取前台应用（UsageStats）。
-             这是 signature|privileged 权限，priv-app 必须在白名单里声明，
-             否则 system_server 在 onSystemReady 直接抛
-             IllegalStateException 导致开机循环。 -->
-        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
     </privapp-permissions>
 
     <!-- SongyuanMusicLight -->

@@ -53,11 +53,6 @@
     <string name="sound_effect_headset_summary">Headset type and compensation</string>
     <string name="sound_effect_settings_title">Sound effects</string>
     <string name="sound_effect_settings_summary">Equalizer, Dirac and headset effects</string>
-    <string name="super_sound_effect_title">Super sound effect</string>
-    <string name="super_sound_effect_entry_summary">Bass boost, 3D surround, vocal clarity; auto-switches for games, video and maps</string>
-    <string name="super_sound_effect_profile_title">Profile</string>
-    <string name="super_sound_effect_scene_title">Per-app profiles</string>
-    <string name="super_sound_effect_scene_summary">Follows the stock trackefx list: games (Honor of Kings, QQ Speed), short video (TikTok/Kuaishou/Xiaohongshu), long video (YouTube) and map apps</string>
     <!-- Eye care / 青山护眼 -->
     <string name="eye_care_title">Eye care</string>
     <string name="eye_care_entry_summary">Xiaomi Vision Care: eye comfort, paper mode and DC dimming</string>
@@ -80,8 +75,5 @@
         <item>1</item>
         <item>2</item>
     </string-array>
-    <string name="super_sound_effect_eq_title">Custom equalizer</string>
-    <string name="super_sound_effect_preempt_title">End MiSound when taking over the effect</string>
-    <string name="super_sound_effect_preempt_summary">MiSound's headset effects lose their non-persisted settings (classic/equalizer) when its process is ended. Enable only if you do not use MiSound.</string>
 </resources>
 

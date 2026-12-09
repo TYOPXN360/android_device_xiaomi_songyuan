@@ -12,12 +12,10 @@ import android.os.Bundle
 import android.util.Log
 
 /**
- * "音质音效" 入口：打开 stock MiSound 的 headset 设置页
- * （经典/均衡、3D 环绕、线控等）。
+ * "音质音效" 入口：打开 stock MiSound 的 HeadsetSettingsActivity。
  *
- * "超级音效"是另一个独立入口（SuperSoundEffectActivity），由我们自己实现。
- * MiSound 页面运行时会占用 session 0 的 MiSound effect，SuperSoundEffectService
- * 检测到被占且 MiSound 不在前台时会结束它的缓存进程并重新接管。
+ * 超级音效不在 XiaomiParts 里自实现，改为 patch MiSound 暴露 AIDL binder 接口，
+ * 由本应用调用（见 device/xiaomi/songyuan-misound-patch/）。
  */
 class SoundEffectSettingsActivity : Activity() {
 

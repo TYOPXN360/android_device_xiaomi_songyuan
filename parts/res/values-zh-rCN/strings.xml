@@ -53,11 +53,6 @@
     <string name="sound_effect_headset_summary">耳机类型与听感补偿</string>
     <string name="sound_effect_settings_title">音质音效</string>
     <string name="sound_effect_settings_summary">均衡器、Dirac 与耳机音效</string>
-    <string name="super_sound_effect_title">超级音效</string>
-    <string name="super_sound_effect_entry_summary">低音增强、3D 环绕、清澈人声；游戏/视频/导航自动切换</string>
-    <string name="super_sound_effect_profile_title">模式</string>
-    <string name="super_sound_effect_scene_title">分场景</string>
-    <string name="super_sound_effect_scene_summary">按 stock 的 trackefx 名单生效：游戏（王者/QQ飞车）、短视频（抖音/快手/小红书）、长视频（YouTube）、导航地图（高德/百度/Google）</string>
     <!-- 护眼（青山护眼 / Vision Care） -->
     <string name="eye_care_title">护眼</string>
     <string name="eye_care_entry_summary">青山护眼：护眼色温、纸质护眼与 DC 调光</string>
@@ -75,8 +70,5 @@
         <item>纸质 1</item>
         <item>纸质 2</item>
     </string-array>
-    <string name="super_sound_effect_eq_title">自定义均衡器</string>
-    <string name="super_sound_effect_preempt_title">接管时结束 MiSound 进程</string>
-    <string name="super_sound_effect_preempt_summary">结束 MiSound 会丢失它没有持久化的经典音效/均衡器设置；只有不用 MiSound 时才建议开启。</string>
 </resources>
 
