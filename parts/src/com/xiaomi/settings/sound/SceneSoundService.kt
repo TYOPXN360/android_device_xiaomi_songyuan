@@ -7,6 +7,7 @@ package com.xiaomi.settings.sound
 
 import android.app.Service
 import android.app.usage.UsageEvents
+import android.app.usage.UsageStats
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
@@ -116,13 +117,32 @@ class SceneSoundService : Service() {
                 pkg = event.packageName
             }
         }
-        return pkg
+        if (pkg != null) {
+            return pkg
+        }
+        // 只查最近 20s 的 events 会漏掉长时间停留前台的 app；用 usage stats
+        // 的 lastTimeUsed 兜底（抖音这类场景经常一直前台，没有新事件）。
+        val usageStats = stats.queryUsageStats(
+            UsageStatsManager.INTERVAL_DAILY,
+            now - USAGE_LOOKBACK_MS,
+            now,
+        ) ?: return null
+        var bestPkg: String? = null
+        var bestTime = 0L
+        for (usage in usageStats) {
+            if (usage.lastTimeUsed > bestTime) {
+                bestTime = usage.lastTimeUsed
+                bestPkg = usage.packageName
+            }
+        }
+        return bestPkg
     }
 
     companion object {
         private const val TAG = "SceneSoundSvc"
         private const val POLL_INTERVAL_MS = 5_000L
         private const val EVENT_WINDOW_MS = 20_000L
+        private const val USAGE_LOOKBACK_MS = 10 * 60_000L
         private const val DEFAULT_PROFILE = 1
         private const val PREFS = "scene_sound"
         private const val KEY_ENABLED = "enabled"
