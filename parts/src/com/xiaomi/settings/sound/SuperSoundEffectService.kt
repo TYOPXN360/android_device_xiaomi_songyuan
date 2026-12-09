@@ -54,6 +54,11 @@ class SuperSoundEffectService : Service() {
         if (SuperSoundEffectController.isEffectReady()) {
             return
         }
+        // 结束 MiSound 会丢掉它没有持久化的经典音效/均衡器档位，默认不抢；
+        // 只有用户在本页面打开"接管时结束 MiSound 进程"才执行。
+        if (!SuperSoundEffectController.isPreemptEnabled(this)) {
+            return
+        }
         val foreground = currentForegroundPackage()
         if (foreground == MISOUND_PACKAGE) {
             Log.i(TAG, "MiSound is foreground, wait before taking effect back")

@@ -81,5 +81,7 @@
         <item>2</item>
     </string-array>
     <string name="super_sound_effect_eq_title">Custom equalizer</string>
+    <string name="super_sound_effect_preempt_title">End MiSound when taking over the effect</string>
+    <string name="super_sound_effect_preempt_summary">MiSound's headset effects lose their non-persisted settings (classic/equalizer) when its process is ended. Enable only if you do not use MiSound.</string>
 </resources>
 

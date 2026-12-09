@@ -51,6 +51,12 @@ class SuperSoundEffectSettingsFragment :
             seek.onPreferenceChangeListener = this
         }
 
+        findPreference("super_sound_preempt")?.let { p ->
+            (p as androidx.preference.TwoStatePreference).isChecked =
+                SuperSoundEffectController.isPreemptEnabled(context)
+            p.onPreferenceChangeListener = this
+        }
+
         scene = findPreference(KEY_SCENE) ?: return
         scene.isChecked = SuperSoundEffectController.isSceneEnabled(context)
         scene.onPreferenceChangeListener = this
@@ -79,6 +85,12 @@ class SuperSoundEffectSettingsFragment :
                 if (SuperSoundEffectController.isEnabled(context)) {
                     SuperSoundEffectService.start(context)
                 }
+                return true
+            }
+
+            "super_sound_preempt" -> {
+                val enabled = newValue as? Boolean ?: return false
+                SuperSoundEffectController.setPreemptEnabled(context, enabled)
                 return true
             }
 

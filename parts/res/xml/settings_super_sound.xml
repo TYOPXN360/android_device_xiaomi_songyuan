@@ -60,4 +60,9 @@
         android:key="eq_band_9"
         android:dependency="super_sound_enable" />
     </PreferenceCategory>
+    <SwitchPreferenceCompat
+        android:key="super_sound_preempt"
+        android:title="@string/super_sound_effect_preempt_title"
+        android:summary="@string/super_sound_effect_preempt_summary"
+        android:dependency="super_sound_enable" />
 </PreferenceScreen>

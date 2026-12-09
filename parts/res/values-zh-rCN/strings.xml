@@ -76,5 +76,7 @@
         <item>纸质 2</item>
     </string-array>
     <string name="super_sound_effect_eq_title">自定义均衡器</string>
+    <string name="super_sound_effect_preempt_title">接管时结束 MiSound 进程</string>
+    <string name="super_sound_effect_preempt_summary">结束 MiSound 会丢失它没有持久化的经典音效/均衡器设置；只有不用 MiSound 时才建议开启。</string>
 </resources>
 

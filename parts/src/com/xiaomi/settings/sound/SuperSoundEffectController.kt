@@ -36,6 +36,7 @@ object SuperSoundEffectController {
     private const val KEY_PROFILE = "profile"
     private const val KEY_SCENE = "scene_enabled"
     private const val KEY_BANDS = "eq_bands"
+    private const val KEY_PREEMPT = "preempt_misound"
 
     private const val PARAM_ENABLE = 0x20
     private const val PARAM_PROFILE = 0x1f
@@ -61,6 +62,20 @@ object SuperSoundEffectController {
 
     fun getProfile(context: Context): Int =
         prefs(context).getInt(KEY_PROFILE, PROFILE_BASS)
+
+    /**
+     * 是否允许为了超级音效结束 MiSound 的缓存进程。
+     *
+     * MiSound 的 headset 页会持有同一个 session 0 effect；不结束它我们的效果
+     * 创建不出来。但结束它会让 MiSound 的经典音效/均衡器档位丢失（这些没有
+     * 持久化），所以默认关闭，由用户在页面里自己选。
+     */
+    fun isPreemptEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_PREEMPT, false)
+
+    fun setPreemptEnabled(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_PREEMPT, enabled).apply()
+    }
 
     /** 10 段自定义均衡器增益，-100..100。 */
     fun getBands(context: Context): FloatArray {
