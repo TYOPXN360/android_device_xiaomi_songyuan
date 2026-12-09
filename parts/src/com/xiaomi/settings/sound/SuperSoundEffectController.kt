@@ -65,23 +65,20 @@ object SuperSoundEffectController {
     fun isSceneEnabled(context: Context): Boolean =
         prefs(context).getBoolean(KEY_SCENE, true)
 
+    // 这些 setter 只写偏好，绝不在这里创建/操作 AudioEffect：创建 AudioEffect 会
+    // 触发 audioserver 里 MiSound 模块初始化，实测要好几秒，放在 UI 主线程会直接
+    // 冻住设置页（InputDispatcher 会打印 spent xxxx ms processing MotionEvent）。
+    // 真正生效由 SuperSoundEffectService 的 HandlerThread 调 apply() 完成。
     fun setEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
-        apply(context)
     }
 
     fun setProfile(context: Context, profile: Int) {
         prefs(context).edit().putInt(KEY_PROFILE, profile).apply()
-        if (isEnabled(context)) {
-            apply(context)
-        }
     }
 
     fun setSceneEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_SCENE, enabled).apply()
-        if (isEnabled(context)) {
-            apply(context)
-        }
     }
 
     /** 场景 -> super effect 模式。 */
@@ -109,9 +106,12 @@ object SuperSoundEffectController {
     fun apply(context: Context) {
         val enabled = isEnabled(context)
         if (!enabled) {
+            // 只把 super effect 参数置 0，保留 AudioEffect 实例：release 之后再创建
+            // 会重新走 audioserver 的 MiSound 初始化（实测数秒）。留着实例后，
+            // 再次打开只是 setParameter，瞬间生效。
             effect?.let { setInt(it, PARAM_ENABLE, 0) }
-            release()
-            Log.i(TAG, "disabled")
+            appliedProfile = -1
+            Log.i(TAG, "disabled (effect kept for fast re-enable)")
             return
         }
         val fx = ensureEffect() ?: run {
@@ -174,8 +174,10 @@ object SuperSoundEffectController {
                 Int::class.javaPrimitiveType,
                 Int::class.javaPrimitiveType,
             )
+            val t0 = android.os.SystemClock.uptimeMillis()
             val fx = ctor.newInstance(EFFECT_TYPE, EFFECT_UUID, 0, 0) as AudioEffect
-            Log.i(TAG, "effect created, enabled=${fx.enabled}, hasControl=${fx.hasControl()}")
+            Log.i(TAG, "effect created in ${android.os.SystemClock.uptimeMillis() - t0}ms, " +
+                "enabled=${fx.enabled}, hasControl=${fx.hasControl()}")
             effect = fx
             fx
         } catch (t: Throwable) {

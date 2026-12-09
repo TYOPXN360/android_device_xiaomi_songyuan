@@ -58,8 +58,18 @@ class SuperSoundEffectService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        Log.i(TAG, "onStartCommand, enabled=${SuperSoundEffectController.isEnabled(this)}")
-        SuperSoundEffectController.apply(this)
+        Log.i(TAG, "onStartCommand action=${intent?.action} enabled=${SuperSoundEffectController.isEnabled(this)}")
+        val ctx = applicationContext
+        if (intent?.action == ACTION_DISABLE) {
+            // 关闭也要在后台线程做：apply() 内部会 setParameter(0x20,0)+release，
+            // 都是 audioserver binder 调用。
+            // 只关参数、不 stopSelf：服务与 AudioEffect 实例都保留，再次打开
+            // 开关时只是 setParameter，避免重新初始化 MiSound（数秒卡顿）。
+            handler?.post { SuperSoundEffectController.apply(ctx) }
+            return START_NOT_STICKY
+        }
+        // 创建 AudioEffect 可能耗时数秒，必须离开主线程。
+        handler?.post { SuperSoundEffectController.apply(ctx) }
         handler?.removeCallbacks(poller)
         handler?.postDelayed(poller, POLL_INTERVAL_MS)
         return START_STICKY
@@ -114,15 +124,25 @@ class SuperSoundEffectService : Service() {
         private const val POLL_INTERVAL_MS = 5_000L
         private const val EVENT_WINDOW_MS = 20_000L
 
+        const val ACTION_APPLY = "com.xiaomi.settings.sound.action.APPLY"
+        const val ACTION_DISABLE = "com.xiaomi.settings.sound.action.DISABLE"
+
         fun start(context: Context) {
             context.startServiceAsUser(
-                Intent(context, SuperSoundEffectService::class.java),
+                Intent(context, SuperSoundEffectService::class.java).setAction(ACTION_APPLY),
                 UserHandle.CURRENT,
             )
         }
 
+        /**
+         * 关闭效果：只在服务的 HandlerThread 上把 0x20 参数置 0，不停止服务、
+         * 不 release 实例，这样再次打开时不用重新初始化 MiSound。
+         */
         fun stop(context: Context) {
-            context.stopService(Intent(context, SuperSoundEffectService::class.java))
+            context.startServiceAsUser(
+                Intent(context, SuperSoundEffectService::class.java).setAction(ACTION_DISABLE),
+                UserHandle.CURRENT,
+            )
         }
     }
 }

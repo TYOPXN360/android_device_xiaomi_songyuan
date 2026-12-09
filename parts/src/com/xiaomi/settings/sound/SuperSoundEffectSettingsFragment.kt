@@ -49,6 +49,8 @@ class SuperSoundEffectSettingsFragment :
             KEY_ENABLE -> {
                 val enabled = newValue as? Boolean ?: return false
                 SuperSoundEffectController.setEnabled(context, enabled)
+                // start()/stop() 只是发 service intent；AudioEffect 的创建与释放
+                // 都在服务的 HandlerThread 上做，设置页主线程不会被阻塞。
                 if (enabled) {
                     SuperSoundEffectService.start(context)
                 } else {
@@ -61,12 +63,18 @@ class SuperSoundEffectSettingsFragment :
                 val value = (newValue as? String)?.toIntOrNull() ?: return false
                 SuperSoundEffectController.setProfile(context, value)
                 profile.summary = profile.entries.getOrNull(value) ?: profile.entry
+                if (SuperSoundEffectController.isEnabled(context)) {
+                    SuperSoundEffectService.start(context)
+                }
                 return true
             }
 
             KEY_SCENE -> {
                 val enabled = newValue as? Boolean ?: return false
                 SuperSoundEffectController.setSceneEnabled(context, enabled)
+                if (SuperSoundEffectController.isEnabled(context)) {
+                    SuperSoundEffectService.start(context)
+                }
                 return true
             }
         }
