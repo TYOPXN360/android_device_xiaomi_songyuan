@@ -37,13 +37,22 @@ object MiSoundBridgeClient {
 
     private var connection: ServiceConnection? = null
 
+    @Volatile
+    private var connecting = false
+    private var lastAttempt = 0L
+
     @Synchronized
     fun ensureBound(context: Context) {
         if (binder != null) {
             return
         }
         val app = context.applicationContext
-        // 之前连过但 binder 掉了（MiSound 进程被回收/重启）：先解绑再重连。
+        val now = android.os.SystemClock.uptimeMillis()
+        // 正在连接时不要重复 bind/unbind：之前每 5 秒轮询都把还在建立中的
+        // 连接解绑重来，回调永远到不了，事务也就不会发出。
+        if (connecting && now - lastAttempt < 10_000) {
+            return
+        }
         connection?.let { old ->
             try {
                 app.unbindService(old)
@@ -54,22 +63,34 @@ object MiSoundBridgeClient {
         }
         val conn = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+                connecting = false
+                if (service == null) {
+                    Log.w(TAG, "bindService connected with null binder")
+                    binder = null
+                    return
+                }
                 binder = service
                 Log.i(TAG, "connected to MiSound bridge")
             }
 
             override fun onServiceDisconnected(name: ComponentName?) {
+                connecting = false
                 binder = null
                 Log.w(TAG, "MiSound bridge disconnected")
             }
         }
+        lastAttempt = now
+        connecting = true
         try {
-            if (app.bindService(Intent().setComponent(component), conn, Context.BIND_AUTO_CREATE)) {
-                connection = conn
-            } else {
+            if (!app.bindService(Intent().setComponent(component), conn, Context.BIND_AUTO_CREATE)) {
+                connecting = false
                 Log.w(TAG, "bindService returned false")
+            } else {
+                connection = conn
+                Log.i(TAG, "bindService requested")
             }
         } catch (t: Throwable) {
+            connecting = false
             Log.e(TAG, "bindService failed", t)
         }
     }
