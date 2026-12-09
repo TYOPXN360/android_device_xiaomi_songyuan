@@ -70,5 +70,8 @@
         <item>纸质 1</item>
         <item>纸质 2</item>
     </string-array>
+    <string name="scene_sound_title">音效分场景</string>
+    <string name="scene_sound_summary">按 stock 的 trackefx 名单自动切换 MiSound 档位</string>
+    <string name="scene_sound_enable">启用分场景切换</string>
 </resources>
 

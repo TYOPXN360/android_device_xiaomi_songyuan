@@ -41,6 +41,7 @@ KOTLIN_SOURCES = (
 )
 JAVA_SOURCES = (
     'src/android/media/audiofx',
+    'src/com/miui/misound/bridge',
     'src/kotlin/jvm/internal',
 )
 
@@ -186,11 +187,28 @@ def build_shim(module_dir, stock_apk, out_apk):
         + class_files
     )
 
-    print('==> repacking')
+    print('==> injecting the scene bridge service into the manifest')
+    apktool = path.join(top, 'prebuilts/extract-tools/common/apktool/apktool.jar')
+    apktool_dir = path.join(work, 'apktool')
+    _sh([java, '-jar', apktool, 'd', '-s', '-f', '-o', apktool_dir, stock_apk])
+    manifest = path.join(apktool_dir, 'AndroidManifest.xml')
+    text = open(manifest, encoding='utf-8').read()
+    service_tag = (
+        '        <service '
+        'android:name="com.miui.misound.bridge.MiSoundSceneService" '
+        'android:exported="true"/>\n'
+    )
+    if 'MiSoundSceneService' not in text:
+        text = text.replace('    </application>', service_tag + '    </application>', 1)
+        open(manifest, 'w', encoding='utf-8').write(text)
+    apktool_built = path.join(work, 'MiSound-apktool.apk')
+    _sh([java, '-jar', apktool, 'b', '-f', '-o', apktool_built, apktool_dir])
+
+    print('==> repacking with merged dex')
     merged_dex = path.join(work, 'dex', 'classes.dex')
     unsigned = path.join(work, 'MiSound-unsigned.apk')
     merged_data = open(merged_dex, 'rb').read()
-    with zipfile.ZipFile(stock_apk) as zin, zipfile.ZipFile(
+    with zipfile.ZipFile(apktool_built) as zin, zipfile.ZipFile(
         unsigned, 'w', zipfile.ZIP_DEFLATED
     ) as zout:
         for item in zin.infolist():
