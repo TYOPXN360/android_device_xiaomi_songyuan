@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.lineageos.musiclight"
+    package="com.xiaomi.songyuan.musiclight"
     android:sharedUserId="android.uid.system">
 
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -30,8 +30,8 @@
             android:exported="true"
             android:permission="android.permission.MODIFY_AUDIO_SETTINGS">
             <intent-filter>
-                <action android:name="org.lineageos.musiclight.action.APPLY" />
-                <action android:name="org.lineageos.musiclight.action.RELOAD" />
+                <action android:name="com.xiaomi.songyuan.musiclight.action.APPLY" />
+                <action android:name="com.xiaomi.songyuan.musiclight.action.RELOAD" />
             </intent-filter>
         </receiver>
 

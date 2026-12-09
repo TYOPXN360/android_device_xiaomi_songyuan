@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.musiclight
+package com.xiaomi.songyuan.musiclight
 
 import android.app.Service
 import android.content.Intent

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.musiclight
+package com.xiaomi.songyuan.musiclight
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -27,7 +27,7 @@ class MusicLightCommandReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION_APPLY = "org.lineageos.musiclight.action.APPLY"
-        const val ACTION_RELOAD = "org.lineageos.musiclight.action.RELOAD"
+        const val ACTION_APPLY = "com.xiaomi.songyuan.musiclight.action.APPLY"
+        const val ACTION_RELOAD = "com.xiaomi.songyuan.musiclight.action.RELOAD"
     }
 }

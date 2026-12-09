@@ -96,10 +96,10 @@
             </intent-filter>
             <meta-data
                 android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.sound" />
+                android:value="com.android.settings.category.ia.display" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-8" />
+                android:value="-7" />
             <meta-data
                 android:name="com.android.settings.summary"
                 android:value="@string/rear_light_entry_summary" />

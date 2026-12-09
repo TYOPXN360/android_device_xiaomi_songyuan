@@ -22,9 +22,9 @@ object MusicLightSettings {
     const val MODE_ALL = "all"
     const val MODE_SELECTED = "selected"
 
-    private const val TARGET_PACKAGE = "org.lineageos.musiclight"
-    private const val ACTION_APPLY = "org.lineageos.musiclight.action.APPLY"
-    private const val ACTION_RELOAD = "org.lineageos.musiclight.action.RELOAD"
+    private const val TARGET_PACKAGE = "com.xiaomi.songyuan.musiclight"
+    private const val ACTION_APPLY = "com.xiaomi.songyuan.musiclight.action.APPLY"
+    private const val ACTION_RELOAD = "com.xiaomi.songyuan.musiclight.action.RELOAD"
 
     fun isEnabled(context: Context): Boolean =
         Settings.Global.getInt(context.contentResolver, KEY_ENABLED, 0) != 0
