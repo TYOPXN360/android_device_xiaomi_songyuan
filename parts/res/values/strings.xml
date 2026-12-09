@@ -78,5 +78,7 @@
     <string name="scene_sound_title">Sound scenes</string>
     <string name="scene_sound_summary">Follow the stock app list and switch the MiSound profile automatically</string>
     <string name="scene_sound_enable">Enable scene switching</string>
+    <string name="super_sound_settings_title">Super sound effect</string>
+    <string name="super_sound_settings_summary">Bass boost, 3D surround and vocal clarity (MiSound)</string>
 </resources>
 

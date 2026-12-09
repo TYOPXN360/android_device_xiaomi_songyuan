@@ -159,13 +159,29 @@
                 android:value="com.android.settings.category.ia.sound" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-6" />
+                android:value="-5" />
         </activity>
 
         <service
             android:name=".sound.SceneSoundService"
             android:exported="false"
             android:stopWithTask="false" />
+
+        <activity
+            android:name=".sound.SuperSoundSettingsActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:label="@string/super_sound_settings_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-6" />
+        </activity>
 
 </application>
 </manifest>

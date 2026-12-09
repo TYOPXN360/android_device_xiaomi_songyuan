@@ -84,10 +84,14 @@ public final class MiSoundSceneService extends Service {
         return get.invoke(instance);
     }
 
-    private static int send(Object effect, int cmd, int value) throws Exception {
-        Method send = effect.getClass().getDeclaredMethod("send", int.class, int.class);
-        send.setAccessible(true);
-        return (Integer) send.invoke(effect, cmd, value);
+    private static int applyProfile(Object miSound, int profile) throws Exception {
+        Method set = miSound.getClass().getMethod("setSuperEffect", int.class);
+        return (Integer) set.invoke(miSound, profile);
+    }
+
+    private static int applyEnabled(Object miSound, boolean enabled) throws Exception {
+        Method set = miSound.getClass().getMethod("setSuperEffectEnabled", boolean.class);
+        return (Integer) set.invoke(miSound, enabled);
     }
 
     private void setProfile(int profile) {
@@ -97,9 +101,8 @@ public final class MiSoundSceneService extends Service {
         }
         try {
             Object effect = miSoundEffect();
-            send(effect, 0x20, 1); /* MISOUND_PARAM_SUPER_EFFECT_ENABLE */
-            send(effect, 0x1f, profile); /* MISOUND_PARAM_SUPER_EFFECT_PROFILE */
-            Log.i(TAG, "scene profile -> " + profile);
+            int ret = applyProfile(effect, profile);
+            Log.i(TAG, "scene profile -> " + profile + " ret=" + ret);
         } catch (Throwable t) {
             Log.e(TAG, "setProfile failed", t);
         }
@@ -107,8 +110,8 @@ public final class MiSoundSceneService extends Service {
 
     private void setEnabled(boolean enabled) {
         try {
-            send(miSoundEffect(), 0x20, enabled ? 1 : 0);
-            Log.i(TAG, "enabled -> " + enabled);
+            int ret = applyEnabled(miSoundEffect(), enabled);
+            Log.i(TAG, "enabled -> " + enabled + " ret=" + ret);
         } catch (Throwable t) {
             Log.e(TAG, "setEnabled failed", t);
         }

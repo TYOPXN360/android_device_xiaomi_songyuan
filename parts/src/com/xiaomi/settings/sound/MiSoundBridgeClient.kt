@@ -39,10 +39,19 @@ object MiSoundBridgeClient {
 
     @Synchronized
     fun ensureBound(context: Context) {
-        if (binder != null || connection != null) {
+        if (binder != null) {
             return
         }
         val app = context.applicationContext
+        // 之前连过但 binder 掉了（MiSound 进程被回收/重启）：先解绑再重连。
+        connection?.let { old ->
+            try {
+                app.unbindService(old)
+            } catch (t: Throwable) {
+                Log.w(TAG, "unbind stale connection failed", t)
+            }
+            connection = null
+        }
         val conn = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
                 binder = service

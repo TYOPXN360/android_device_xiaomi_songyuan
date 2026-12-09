@@ -69,6 +69,8 @@ class SceneSoundService : Service() {
         if (!isEnabled(this)) {
             return
         }
+        // MiSound 进程可能被系统回收，轮询时确保桥还连着。
+        MiSoundBridgeClient.ensureBound(this)
         val desired = desiredProfile()
         if (desired == lastApplied) {
             return

@@ -277,4 +277,40 @@ public class MiSound {
         System.arraycopy(lastEarScan, 0, out, 0, lastEarScan.length);
         return out;
     }
+
+    /**
+     * 超级音效走 int,int 重载：byte[] 重载对 0x20/0x1f 会返回 BAD_VALUE(-7)。
+     * 这两个参数是隐藏 API，但平台签名的 MiSound 可以反射调用。
+     */
+    public int setSuperEffect(int profile) {
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return -1;
+        }
+        try {
+            java.lang.reflect.Method set = AudioEffect.class.getMethod(
+                    "setParameter", int.class, int.class);
+            set.invoke(fx, 0x20, 1);
+            return (Integer) set.invoke(fx, 0x1f, profile);
+        } catch (Throwable t) {
+            Log.w(TAG, "setSuperEffect(" + profile + ") failed", t);
+            return -1;
+        }
+    }
+
+    public int setSuperEffectEnabled(boolean enabled) {
+        AudioEffect fx = effect();
+        if (fx == null) {
+            return -1;
+        }
+        try {
+            java.lang.reflect.Method set = AudioEffect.class.getMethod(
+                    "setParameter", int.class, int.class);
+            return (Integer) set.invoke(fx, 0x20, enabled ? 1 : 0);
+        } catch (Throwable t) {
+            Log.w(TAG, "setSuperEffectEnabled(" + enabled + ") failed", t);
+            return -1;
+        }
+    }
+
 }
