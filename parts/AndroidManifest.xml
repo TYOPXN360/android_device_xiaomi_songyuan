@@ -123,22 +123,8 @@
 
         <activity
             android:name=".sound.SuperSoundEffectActivity"
-            android:configChanges="orientation|screenSize"
-            android:exported="true"
-            android:label="@string/super_sound_effect_title">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-            </intent-filter>
-            <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.sound" />
-            <meta-data
-                android:name="com.android.settings.order"
-                android:value="-6" />
-            <meta-data
-                android:name="com.android.settings.summary"
-                android:value="@string/super_sound_effect_entry_summary" />
-        </activity>
+            android:exported="false"
+            android:label="@string/super_sound_effect_title" />
 
             <activity
             android:name=".display.EyeCareSettingsActivity"

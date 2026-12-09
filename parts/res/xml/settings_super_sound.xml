@@ -5,6 +5,7 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/super_sound_effect_title">
 
     <com.android.settingslib.widget.MainSwitchPreference
@@ -25,4 +26,69 @@
         android:summary="@string/super_sound_effect_scene_summary"
         android:dependency="super_sound_enable" />
 
+
+    <PreferenceCategory
+        android:key="super_sound_eq_category"
+        android:title="@string/super_sound_effect_eq_title">
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_0"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_1"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_2"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_3"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_4"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_5"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_6"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_7"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_8"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    <androidx.preference.SeekBarPreference
+        android:key="eq_band_9"
+        android:dependency="super_sound_enable"
+        app:min="-100"
+        app:max="100"
+        app:showSeekBarValue="true" />
+    </PreferenceCategory>
 </PreferenceScreen>

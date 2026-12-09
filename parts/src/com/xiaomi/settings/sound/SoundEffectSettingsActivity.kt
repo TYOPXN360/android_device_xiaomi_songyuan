@@ -12,12 +12,11 @@ import android.os.Bundle
 import android.util.Log
 
 /**
- * Settings row that opens MiSound's own 音效设置 page.
+ * "音质音效" 入口。现在统一由 XiaomiParts 自己的页面实现（超级音效 5 档 +
+ * 自定义 EQ + 场景切换）；MiSound 的页面不再作为入口，只在我们页面里的
+ * "更多音效设置" 里保留一个跳转。
  *
- * MiSound has no launcher activity, and its 音效设置 page already contains every
- * sound option (经典/均衡, 3D 环绕, 清澈人声, 更多 -> 自定义均衡器, 线控设置), so this
- * activity is a transparent trampoline: it forwards to MiSound and finishes
- * immediately, and is declared with Theme.NoDisplay so nothing is drawn.
+ * 本 Activity 是透明跳板（Theme.NoDisplay），打开自己的页面后立即 finish。
  */
 class SoundEffectSettingsActivity : Activity() {
 
@@ -30,16 +29,10 @@ class SoundEffectSettingsActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val intent = Intent().apply {
-            component = ComponentName(MISOUND_PACKAGE, MISOUND_ACTIVITY)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
         try {
-            startActivity(intent)
+            startActivity(Intent(this, SuperSoundEffectActivity::class.java))
         } catch (e: Exception) {
-            // MiSound is optional: without it the row just does nothing instead of
-            // crashing Settings.
-            Log.w(TAG, "cannot launch $MISOUND_ACTIVITY", e)
+            Log.w(TAG, "cannot launch SuperSoundEffectActivity", e)
         }
         finish()
     }

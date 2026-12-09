@@ -80,5 +80,6 @@
         <item>1</item>
         <item>2</item>
     </string-array>
+    <string name="super_sound_effect_eq_title">Custom equalizer</string>
 </resources>
 

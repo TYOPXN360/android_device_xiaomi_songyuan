@@ -75,5 +75,6 @@
         <item>纸质 1</item>
         <item>纸质 2</item>
     </string-array>
+    <string name="super_sound_effect_eq_title">自定义均衡器</string>
 </resources>
 

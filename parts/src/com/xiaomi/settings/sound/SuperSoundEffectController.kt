@@ -35,6 +35,7 @@ object SuperSoundEffectController {
     private const val KEY_ENABLED = "enabled"
     private const val KEY_PROFILE = "profile"
     private const val KEY_SCENE = "scene_enabled"
+    private const val KEY_BANDS = "eq_bands"
 
     private const val PARAM_ENABLE = 0x20
     private const val PARAM_PROFILE = 0x1f
@@ -60,6 +61,23 @@ object SuperSoundEffectController {
 
     fun getProfile(context: Context): Int =
         prefs(context).getInt(KEY_PROFILE, PROFILE_BASS)
+
+    /** 10 段自定义均衡器增益，-100..100。 */
+    fun getBands(context: Context): FloatArray {
+        val raw = prefs(context).getString(KEY_BANDS, null) ?: return FloatArray(10)
+        val parts = raw.split(",")
+        return FloatArray(10) { i -> parts.getOrNull(i)?.toFloatOrNull() ?: 0f }
+    }
+
+    fun setBand(context: Context, index: Int, value: Int) {
+        if (index !in 0 until 10) return
+        val bands = getBands(context)
+        bands[index] = value.toFloat()
+        prefs(context).edit().putString(KEY_BANDS, bands.joinToString(",")).apply()
+        if (isEnabled(context) && getProfile(context) == PROFILE_CUSTOM) {
+            DolbyGeqController.apply(bands)
+        }
+    }
 
     /** 分场景自动切换，默认打开。 */
     fun isSceneEnabled(context: Context): Boolean =
@@ -123,6 +141,11 @@ object SuperSoundEffectController {
             setInt(fx, PARAM_ENABLE, 1)
             val profile = getProfile(context)
             setInt(fx, PARAM_PROFILE, profile)
+            if (profile == PROFILE_CUSTOM) {
+                DolbyGeqController.apply(getBands(context))
+            } else {
+                DolbyGeqController.release()
+            }
             appliedProfile = profile
             Log.i(TAG, "applied profile=$profile")
         } catch (t: Throwable) {
@@ -142,6 +165,11 @@ object SuperSoundEffectController {
         try {
             setInt(fx, PARAM_ENABLE, 1)
             setInt(fx, PARAM_PROFILE, profile)
+            if (profile == PROFILE_CUSTOM) {
+                DolbyGeqController.apply(getBands(context))
+            } else {
+                DolbyGeqController.release()
+            }
             appliedProfile = profile
             Log.i(TAG, "scene applied profile=$profile")
         } catch (t: Throwable) {
@@ -157,6 +185,7 @@ object SuperSoundEffectController {
             Log.w(TAG, "release failed", t)
         }
         effect = null
+        DolbyGeqController.release()
         appliedProfile = -1
     }
 

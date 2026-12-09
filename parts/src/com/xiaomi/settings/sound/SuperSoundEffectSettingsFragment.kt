@@ -7,6 +7,7 @@ package com.xiaomi.settings.sound
 
 import android.os.Bundle
 import androidx.preference.ListPreference
+import androidx.preference.SeekBarPreference
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import com.android.settingslib.widget.SettingsBasePreferenceFragment
@@ -37,6 +38,15 @@ class SuperSoundEffectSettingsFragment :
         profile.value = SuperSoundEffectController.getProfile(context).toString()
         profile.summary = profile.entry
         profile.onPreferenceChangeListener = this
+
+        val bandTitles = resources.getStringArray(R.array.eq_band_titles)
+        val bands = SuperSoundEffectController.getBands(context)
+        for (i in 0 until 10) {
+            val seek = findPreference<SeekBarPreference>("eq_band_$i") ?: continue
+            seek.title = bandTitles.getOrNull(i) ?: "EQ $i"
+            seek.value = bands[i].toInt()
+            seek.onPreferenceChangeListener = this
+        }
 
         scene = findPreference(KEY_SCENE) ?: return
         scene.isChecked = SuperSoundEffectController.isSceneEnabled(context)
@@ -76,6 +86,15 @@ class SuperSoundEffectSettingsFragment :
                     SuperSoundEffectService.start(context)
                 }
                 return true
+            }
+            else -> if (preference.key?.startsWith("eq_band_") == true) {
+                val key = preference.key ?: return false
+                val index = key.removePrefix("eq_band_").toIntOrNull() ?: return false
+                val value = newValue as? Int ?: return false
+                SuperSoundEffectController.setBand(context, index, value)
+                return true
+            } else {
+                return false
             }
         }
         return false
