@@ -44,7 +44,6 @@
 
     <!-- Sound effects (MiSound) entry -->
     <string name="sound_effect_title">Sound effects</string>
-    <string name="sound_effect_entry_summary">Classic/balance, 3D, equalizer</string>
     <string name="sound_effect_equalizer_title">Equalizer</string>
     <string name="sound_effect_equalizer_summary">Ten band equalizer with presets</string>
     <string name="sound_effect_dirac_title">Dirac audio</string>
@@ -78,11 +77,11 @@
     <string name="scene_sound_title">Sound scenes</string>
     <string name="scene_sound_summary">Follow the stock app list and switch the MiSound profile automatically</string>
     <string name="scene_sound_enable">Enable scene switching</string>
-    <string name="super_sound_settings_summary">Bass boost, 3D surround and vocal clarity (MiSound)</string>
-    <string name="super_sound_settings_title">Super sound effect</string>
-    <string name="super_sound_open_title">MiSound super effect</string>
-    <string name="super_sound_open_summary">Bass boost, 3D surround and vocal clarity</string>
     <string name="super_sound_scene_title">Scene-based switching</string>
     <string name="super_sound_scene_summary">Automatically switch profiles for games, video and navigation</string>
+    <string name="super_sound_open_title">Super sound effect</string>
+    <string name="super_sound_open_summary">Bass boost, 3D surround and vocal clarity (MiSound)</string>
+    <string name="headset_sound_open_title">Headset sound effects</string>
+    <string name="headset_sound_open_summary">Classic/balance, equalizer and remote settings</string>
 </resources>
 

@@ -6,14 +6,19 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <SwitchPreferenceCompat
+        android:key="super_sound_scene"
+        android:title="@string/super_sound_scene_title"
+        android:summary="@string/super_sound_scene_summary" />
+
     <Preference
         android:key="super_sound_open"
         android:title="@string/super_sound_open_title"
         android:summary="@string/super_sound_open_summary" />
 
-    <SwitchPreferenceCompat
-        android:key="super_sound_scene"
-        android:title="@string/super_sound_scene_title"
-        android:summary="@string/super_sound_scene_summary" />
+    <Preference
+        android:key="headset_sound_open"
+        android:title="@string/headset_sound_open_title"
+        android:summary="@string/headset_sound_open_summary" />
 
 </PreferenceScreen>
