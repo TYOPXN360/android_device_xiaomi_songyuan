@@ -52,6 +52,7 @@
     <string name="sound_effect_headset_summary">Headset type and compensation</string>
     <string name="sound_effect_settings_title">Sound effects</string>
     <string name="sound_effect_settings_summary">Equalizer, Dirac and headset effects</string>
+    <string name="sound_effect_entry_summary">Super sound, headset effects and per-scene switching</string>
     <!-- Eye care / 青山护眼 -->
     <string name="eye_care_title">Eye care</string>
     <string name="eye_care_entry_summary">Xiaomi Vision Care: eye comfort, paper mode and DC dimming</string>

@@ -99,7 +99,10 @@
                 android:value="com.android.settings.category.ia.display" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-7" />
+                android:value="-11" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="category_other" />
             <meta-data
                 android:name="com.android.settings.summary"
                 android:value="@string/rear_light_entry_summary" />
@@ -144,7 +147,13 @@
                 android:value="com.android.settings.category.ia.sound" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-7" />
+                android:value="-106" />
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="audio_category" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:value="@string/sound_effect_entry_summary" />
         </activity>
 
 
