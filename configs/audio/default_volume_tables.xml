@@ -47,10 +47,29 @@
         <point>100,0</point>
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_SPEAKER_VOLUME_CURVE">
-    <!-- Default is Speaker Media Volume Curve -->
-        <point>1,-5800</point>
-        <point>20,-4000</point>
-        <point>60,-1700</point>
+    <!-- songyuan: stock HyperOS speaker media curve (150 steps) rescaled to
+         percent, with the bottom stretched so step 1 of 30 lands near -67 dB.
+         The AOSP curve put step 1 of 15 at about -53 dB. -->
+        <point>1,-7300</point>
+        <point>3,-6800</point>
+        <point>7,-5590</point>
+        <point>13,-4550</point>
+        <point>20,-3730</point>
+        <point>27,-3100</point>
+        <point>33,-2650</point>
+        <point>40,-2329</point>
+        <point>44,-2192</point>
+        <point>49,-1994</point>
+        <point>53,-1800</point>
+        <point>58,-1660</point>
+        <point>62,-1480</point>
+        <point>67,-1360</point>
+        <point>73,-1000</point>
+        <point>77,-850</point>
+        <point>81,-685</point>
+        <point>87,-500</point>
+        <point>91,-350</point>
+        <point>95,-200</point>
         <point>100,0</point>
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_EARPIECE_VOLUME_CURVE">
@@ -124,6 +143,20 @@
         <point>0,-12700</point>
         <point>20,-8000</point>
         <point>60,-4000</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_ASSISTANT_VOLUME_CURVE">
+    <!-- Default Assistant Volume Curve -->
+        <point>1,-4700</point>
+        <point>20,-3200</point>
+        <point>60,-1500</point>
+        <point>100,0</point>
+    </reference>
+    <reference name="DEFAULT_DEVICE_CATEGORY_HEADSET_ASSISTANT_VOLUME_CURVE">
+    <!-- Default Headset Assistant Volume Curve -->
+        <point>1,-5000</point>
+        <point>20,-3500</point>
+        <point>60,-1500</point>
         <point>100,0</point>
     </reference>
 </volumes>

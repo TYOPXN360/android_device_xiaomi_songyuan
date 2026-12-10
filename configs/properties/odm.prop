@@ -35,8 +35,8 @@ persist.vendor.sys.fp.fod.us.target=517,1939,683,2121
 
 # Audio: 30 media steps (common sets 15, stock uses 150) so the quietest
 # speaker step is actually quiet; see configs/audio/default_volume_tables.xml.
-ro.config.media_vol_steps=150
-ro.config.media_vol_default=100
+ro.config.media_vol_steps=30
+ro.config.media_vol_default=20
 
 # --- Audio properties copied verbatim from stock /odm/etc/build.prop ---
 # Stock keeps the BOSE / fpsop / dolby audio policy here rather than in vendor;
