@@ -45,7 +45,7 @@
   <project name="LineageOS/android_hardware_qcom_display" path="hardware/qcom-caf/sm8850/display/hal" remote="github" revision="refs/heads/lineage-24.0-caf-sm8850" groups="default" />
   <remove-project path="hardware/qcom-caf/sm8850/display/intf" optional="true" />
   <project name="LineageOS/android_vendor_qcom_opensource_display-intf" path="hardware/qcom-caf/sm8850/display/intf" remote="github" revision="refs/heads/lineage-24.0-caf-sm8850" groups="default" />
-
+  <remove-project path="vendor/st/opensource/keymaster" optional="true" />
   <!-- hardware/qcom-caf/sm8850 has no entry in lineage.xml at all, so nothing
        creates its top-level Android.bp. Borrow the shared QSSI pickup file from
        hardware/qcom-caf/common the same way sm8750 does. -->
