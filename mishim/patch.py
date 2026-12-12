@@ -10,8 +10,14 @@ It is driven by device/xiaomi/songyuan/extract-files.py:
         .patch_file('mishim/patch.py'),
 
 so `./extract-files.py` extracts the APK from the stock image and immediately
-produces the shimmed, platform-signed build - there is no separate script that
-has to be run afterwards and kept in sync with the extraction list.
+produces the shimmed build - there is no separate script that has to be run
+afterwards and kept in sync with the extraction list.
+
+The output is deliberately left unsigned: vendor/xiaomi/songyuan/Android.bp
+imports it with `certificate: "platform"`, so every ROM build signs it with its
+own platform key and MiSound keeps its signature-level permissions
+(WRITE_SECURE_SETTINGS, MODIFY_AUDIO_ROUTING) no matter which tree ran the
+extraction.
 
 Why a dex merge instead of a secondary dex: MiSound ships an R8-stripped Kotlin
 runtime without kotlin.text, and it is not a multidex app, so the shim classes
@@ -99,10 +105,6 @@ def build_shim(module_dir, stock_apk, out_apk):
     kotlinc = path.join(top, 'external/kotlinc/bin/kotlinc')
     host_bin = path.join(top, 'out/host/linux-x86/bin')
     d8 = path.join(host_bin, 'd8')
-    zipalign = path.join(host_bin, 'zipalign')
-    apksigner = path.join(host_bin, 'apksigner')
-    platform_pk8 = path.join(top, 'vendor/uwu-priv/keys/platform.pk8')
-    platform_pem = path.join(top, 'vendor/uwu-priv/keys/platform.x509.pem')
 
     env = dict(os.environ)
     env['JAVA_HOME'] = java_home
@@ -221,22 +223,9 @@ def build_shim(module_dir, stock_apk, out_apk):
             info.create_system = item.create_system
             zout.writestr(info, buf)
 
-    print('==> aligning and signing with the platform key')
-    aligned = path.join(work, 'MiSound-aligned.apk')
-    _sh([zipalign, '-p', '-f', '4', unsigned, aligned])
-    _sh(
-        [
-            apksigner,
-            'sign',
-            '--key',
-            platform_pk8,
-            '--cert',
-            platform_pem,
-            '--out',
-            out_apk,
-            aligned,
-        ]
-    )
+    # Leave the APK unsigned: the build signs it with its own platform key.
+    print('==> leaving the APK unsigned (the build signs it with platform key)')
+    shutil.copyfile(unsigned, out_apk)
 
     return out_apk
 

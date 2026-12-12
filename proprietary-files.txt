@@ -1919,8 +1919,13 @@ vendor/etc/external_camera_config.xml|bbca8d626e3aadf306aedac6da0062d4fd93276d
 # Mi Remote (stock data-app), JNI libs unpacked by extract-files.py
 product/data-app/XMRemoteController/XMRemoteController.apk:product/app/XMRemoteController/XMRemoteController.apk;PRESIGNED;SKIPAPKCHECKS|081a0f25718f5a773f32f81f63b36db6a5f4a505|081a0f25718f5a773f32f81f63b36db6a5f4a505
 
-# MiSound (Xiaomi audio effects UI, stock-signed) and the two blobs it needs
-product/app/MiSound/MiSound.apk;PRESIGNED|8ced61e029267dfb24fbff034aa08ae25448d25b|4b422475891708c1068f1afef206f25490516fd8
+# MiSound (Xiaomi audio effects UI) and the two blobs it needs.
+# Not PRESIGNED on purpose: the mishim fixup emits an unsigned APK and the
+# generated Android.bp imports it with certificate: "platform", so every ROM
+# build signs it with its own platform key. A presigned APK keeps the key of
+# whichever tree ran the extraction and loses the signature-level permissions
+# MiSound needs (WRITE_SECURE_SETTINGS, MODIFY_AUDIO_ROUTING).
+product/app/MiSound/MiSound.apk|8ced61e029267dfb24fbff034aa08ae25448d25b
 vendor/lib64/libmisoundsa_pad.so|1be319ddd63965626da296431ac179b0cf308667
 odm/lib64/libhta_hexagon_runtime_qnn.so;DISABLE_CHECKELF|03f9fae638b662a17275536235d08080ebf0beaf
 
