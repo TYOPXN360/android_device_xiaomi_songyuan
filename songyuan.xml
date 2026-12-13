@@ -86,8 +86,8 @@
   <!-- OpenEUICC, built from source. Pinned: master moves and this is the
        revision the ROM is verified against. The two submodules are listed
        explicitly because sync-s does not fetch them. -->
-  <project name="estkme-group/openeuicc" path="packages/apps/OpenEUICC" remote="github" revision="28aad5790418585059ebdad8b4b0fdbab56dcaa7" />
-  <project name="estkme-group/lpac" path="packages/apps/OpenEUICC/libs/lpac-jni/src/main/jni/lpac" remote="github" revision="50cdf15ab40942b00f8819a1c2ca19997f1a6d34" />
-  <project name="DaveGamble/cJSON" path="packages/apps/OpenEUICC/libs/lpac-jni/src/main/jni/cjson/cjson" remote="github" revision="6d9f2443ab071f86e5d9b43025a40929ec41c46c" />
+  <project name="estkme-group/openeuicc" path="packages/apps/OpenEUICC" remote="github" revision="master" />
+  <project name="estkme-group/lpac" path="packages/apps/OpenEUICC/libs/lpac-jni/src/main/jni/lpac" remote="github" revision="main" />
+  <project name="DaveGamble/cJSON" path="packages/apps/OpenEUICC/libs/lpac-jni/src/main/jni/cjson/cjson" remote="github" revision="master" />
 
 </manifest>
