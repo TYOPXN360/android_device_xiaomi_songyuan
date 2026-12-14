@@ -46,11 +46,12 @@ TARGET_NO_KERNEL_OVERRIDE := true
 # directory name ends in kernel-headers, so the name is not free-form.
 TARGET_BOARD_KERNEL_HEADERS := $(KERNEL_PATH)/kernel-headers
 
-# The prebuilt_kernel_includes genrule in vendor/uwu/build/soong still takes the
-# tarball as its input, so this assignment has to stay or that genrule expands
-# to "gzip -d < " with nothing after the redirect and the build dies on a shell
-# syntax error. It is not what makes ipacm find msm_ipa.h - TARGET_BOARD_KERNEL_HEADERS
-# above does that - but the genrule has no other source for the file.
+# The prebuilt_kernel_includes genrule (vendor/lineage/build/soong in LineageOS
+# and RisingOS, vendor/uwu/build/soong in the uwu ROM) takes the tarball as its
+# input, so this assignment has to stay or that genrule expands to "gzip -d < "
+# with nothing after the redirect and the build dies on a shell syntax error.
+# It is not what makes ipacm find msm_ipa.h - TARGET_BOARD_KERNEL_HEADERS above
+# does that - but the genrule has no other source for the file.
 #
 # Note this one is only read at makefile level. cc.go reads the same name with
 # Getenv to decide whether to swap device_kernel_headers for

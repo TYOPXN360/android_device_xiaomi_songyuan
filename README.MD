@@ -53,3 +53,29 @@ source build/envsetup.sh
 lunch lineage_songyuan-cp2a-userdebug
 mka bacon
 ```
+
+### RisingOS
+
+The same device tree also carries a RisingOS flavour. `rising_songyuan.mk`
+is the canonical product; `lineage_songyuan.mk` is a thin alias so the
+LineageOS-style lunch target above keeps working.
+
+```bash
+source build/envsetup.sh
+lunch rising_songyuan-cp2a-userdebug   # or lineage_songyuan-cp2a-userdebug
+mka bacon
+```
+
+Notes:
+
+- RisingOS pulls its base from `vendor/lineage/config/common_full_phone.mk`
+  (which includes `vendor/rising/config/rising.mk`), so only the product
+  makefile differs between the two flavours; `device.mk` is shared.
+- GMS is enabled (`WITH_GMS := true`, full package) with
+  `PRODUCT_GMS_CLIENTID_BASE := android-xiaomi`.
+- `TARGET_PROVIDES_FACE_UNLOCK_HAL := true`: songyuan uses Xiaomi's mifaced
+  HAL plus `SongyuanFaceEnroll`, so Rising's generic AOSPA FaceUnlock stack is
+  skipped.
+- Both lunch targets need the same prebuilt kernel headers export as above;
+  `vendorsetup.sh` already exports `TARGET_PREBUILT_KERNEL_HEADERS` for every
+  lunch, so no manual step is required when `build/envsetup.sh` is sourced.
