@@ -35,3 +35,21 @@ export BUILD_NUMBER=17OS4.0.261120.205007424.QCPECN.S
 # Some ROM builds do not pick this up from the product makefile environment;
 # export it here so the kernel headers tarball is always found.
 export TARGET_PREBUILT_KERNEL_HEADERS=device/xiaomi/songyuan-kernel/kernel-headers.tar.gz
+
+# GMS ships WallpaperPickerGoogleRelease (com.google.android.apps.wallpaper).
+# Its Android.mk puts ThemePicker in LOCAL_OVERRIDES_PACKAGES, so the AOSP
+# picker (com.android.wallpaper) is never installed, and its Pixel-only color
+# picker writes a payload that Rising's ThemeOverlayController does not use.
+# The AOSP icon-pack RROs in vendor/addons target com.android.wallpaper; with
+# that package missing they sit in STATE_MISSING_TARGET and every
+# OverlayManager commit from ThemeOverlayApplier dies with TARGET_NOT_FOUND,
+# which makes *all* theme/color changes silently no-op.
+#
+# A PRODUCT_PACKAGES filter-out in rising_songyuan.mk cannot remove it: at that
+# point PRODUCT_PACKAGES still contains "@inherit:" markers for the GMS product
+# node, not the expanded module name. Strip it from the GMS list here instead;
+# source_vendorsetup() runs before lunch/build, so this survives repo sync.
+GMS_FULL_MK="$(gettop)/vendor/gms/gms_full.mk"
+if [ -f "$GMS_FULL_MK" ] && grep -q 'WallpaperPickerGoogleRelease \\' "$GMS_FULL_MK"; then
+    sed -i -E '/^[[:space:]]*WallpaperPickerGoogleRelease[[:space:]]*\\[[:space:]]*$/d' "$GMS_FULL_MK"
+fi

@@ -54,4 +54,14 @@
         <!-- sensorRadius -->
         <item>31</item>
     </integer-array>
+
+    <!--
+        Songyuan uses AOSP ThemePicker (package com.android.wallpaper) instead
+        of Google's WallpaperPicker. Keep SystemUI's theme-overlay bookkeeping
+        pointed at the package that actually owns the IconPack*ThemePicker RROs:
+        with the GApps default (com.google.android.apps.wallpaper) it looks for
+        them under an absent package and can never disable the previously
+        enabled icon-pack overlay.
+    -->
+    <string translatable="false" name="themepicker_overlayable_package">com.android.wallpaper</string>
 </resources>
